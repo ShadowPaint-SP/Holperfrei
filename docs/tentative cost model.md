@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # Tentative numbers: Holperfrei
 
 *These are the inputs behind the cost & revenue model. **Real** means the number comes from a source; **Estimate** means it's our guess and can go up or down. 

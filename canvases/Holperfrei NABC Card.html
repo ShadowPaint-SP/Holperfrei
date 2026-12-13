@@ -1,12 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="../brand/Web/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+</head><body>
 <title>Holperfrei NABC Form</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: a scaled copy of the IASA NABC card at 1900 x 1330 units. Every box is positioned in percent of the sheet and every font size is in cqw, so the sheet keeps the template's proportions at any width. Single black-and-grey form look in both themes. */
+/* Layout: a scaled copy of the IASA NABC card at 1900 x 1330 units. Every box is positioned in percent of the sheet and every font size is in cqw, so the sheet keeps the template's proportions at any width. The wordmark sits inside the original title area. */
 :root {
   color-scheme: light;
-  --paper: #ffffff; --ink: #000000; --grey: #d9d9d9; --hint: #a6a6a6; --page: #ececec; --note: #444444; --warn: #8a4b00;
-  --font: Arial, Helvetica, sans-serif;
+  --paper: #ffffff; --ink: #202426; --grey: #ecede8; --hint: #a6a6a6; --page: #ececec; --note: #444444; --warn: #8a4b00;
+  --font: D-DIN, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 body {
@@ -35,9 +37,9 @@ body {
 .cons h3 { margin: 0 0 .3cqw; font-size: .9cqw; text-transform: uppercase; }
 .cons ul { margin: 0; padding-left: 1.1cqw; display: grid; gap: .25cqw; }
 .as { color: var(--warn); font-size: .8cqw; }
-.cons h3.us { color: #1f3a8a; }
+.cons h3.us { color: #99400b; }
 .s-line { stroke: var(--ink); fill: none; } .s-fill { fill: var(--ink); } .s-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-.s-text { fill: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 11px; text-transform: none; }
+.s-text { fill: var(--ink); font-family: D-DIN, Arial, sans-serif; font-size: 11px; text-transform: none; }
 .note { max-width: 1500px; margin: 8px auto 0; font-size: 12px; color: var(--note); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 @media print {
   @page { size: A4 landscape; margin: 8mm; }
@@ -48,7 +50,7 @@ body {
 
 <div class="scroller">
 <main class="sheet" aria-label="Business case: NABC card, Holperfrei">
-  <h1 class="title">Business Case: NABC Card</h1>
+  <h1 class="title"><img class="wordmark" src="../brand/SVG/wordmark-colour.svg" alt="Holperfrei"> Business Case: NABC Card</h1>
   <div class="field" style="left:69.37%;width:10.63%">Duration:<b>3 years</b></div>
   <div class="field" style="left:80.53%;width:9.1%">Date:<b>13 Nov 2026</b></div>
   <div class="field" style="left:90.05%;width:9.05%">Version:<b>2 · Holperfrei</b></div>

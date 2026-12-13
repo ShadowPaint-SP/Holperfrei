@@ -1,0 +1,43 @@
+@font-face {
+    font-family: "D-DIN";
+    src: url("../site/fonts/d-din.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "D-DIN";
+    src: url("../site/fonts/d-din-bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "D-DIN Condensed";
+    src: url("../site/fonts/d-din-condensed-bold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+h1, .layer header h2 {
+    font-family: "D-DIN Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: normal;
+    font-style: normal;
+    color: #202426;
+}
+
+.wordmark {
+    display: inline-block;
+    width: 3.65em;
+    max-width: 100%;
+    vertical-align: middle;
+    margin-right: .4em;
+}
+
+@media screen and (max-width: 600px) {
+    h1:not(.title) .wordmark, .layer header h2 .wordmark {
+        display: block;
+        width: 128px;
+        margin: 0 0 12px;
+    }
+
+    .heading .wordmark, .layer header .wordmark {
+        margin-inline: auto;
+    }
+}

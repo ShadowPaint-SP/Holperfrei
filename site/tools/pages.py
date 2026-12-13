@@ -1,11 +1,18 @@
-"""Writes the subpages, reusing the header and footer from index.html.
+"""Copies the approved brand assets and writes subpages using the index header and footer.
 
 Usage: python3 site/tools/pages.py   (run from the repo root)
 """
 import pathlib
 import re
+import shutil
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
+BRAND = SITE.parent / "brand"
+shutil.copyfile(BRAND / "SVG/wordmark-reverse.svg", SITE / "img/holperfrei.svg")
+shutil.copyfile(BRAND / "SVG/wordmark-ink.svg", SITE / "img/holperfrei-ink.svg")
+for asset in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "site.webmanifest"):
+    shutil.copyfile(BRAND / "Web" / asset, SITE / "img" / asset)
+
 index = (SITE / "index.html").read_text()
 HEAD = index[: index.index("<main>")]
 FOOT = index[index.index("  <footer class=\"site-footer\">"):]

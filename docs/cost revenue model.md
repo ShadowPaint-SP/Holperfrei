@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # Cost & Revenue Model: Holperfrei
 
 *Idea-pitch version, November 2026. Every number here is a first estimate and will change once we run the pilot. 

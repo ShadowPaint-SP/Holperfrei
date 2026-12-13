@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # Idea Pitch: Holperfrei, 3-minute NABC pitch
 
 *Fri 27 Nov 2026, 14:50. Deck: [`site/pitch.html`](../site/pitch.html) (press **N** for speaker notes, arrow keys to move). About 400 spoken words. The two pauses marked below are the lines people should remember.*

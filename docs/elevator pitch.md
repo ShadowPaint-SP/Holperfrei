@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # For customers
 
 Have you ever been in your car or on the bus with your morning coffee, and suddenly a pothole spills it all over you?

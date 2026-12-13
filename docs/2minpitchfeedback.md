@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # Feedback
 
 ## group timberborn:

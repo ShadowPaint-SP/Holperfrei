@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../brand/SVG/wordmark-reverse.svg">
+  <img src="../brand/SVG/wordmark-colour.svg" width="180" alt="Holperfrei">
+</picture>
+
 # Value Propositions: Holperfrei
 
 *Idea-pitch version, November 2026. One value proposition per customer group. The city is the paying customer; the others are partners, later data buyers, or the people who benefit. 

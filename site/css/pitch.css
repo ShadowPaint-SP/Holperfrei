@@ -43,8 +43,8 @@
 .cover-photo img { width: 100%; height: 100%; object-fit: cover; }
 .cover-copy { position: absolute; left: 96px; bottom: 88px; width: 680px; }
 .cover-copy h1 { margin: 24px 0 28px; }
-.brand-line { display: inline-flex; align-items: center; gap: 14px; font: 700 40px/1 var(--display); margin: 0; }
-.brand-line svg { width: 64px; height: 28px; color: var(--truck); }
+.brand-line { margin: 0; }
+.brand-line img { display: block; width: 244px; height: auto; }
 .kicker { font: 400 22px/1.3 var(--label); color: var(--marking-dim); margin: 0; }
 
 /* 2. Weeks */
@@ -194,7 +194,6 @@
 .close-grid h2 { font-size: 96px; margin-bottom: 28px; }
 .close-sign { border-top: 4px solid var(--ink); padding-top: 24px; display: grid; gap: 22px; }
 .close-sign p { font-size: 24px; margin: 0; }
-.close-sign .brand-line svg { color: var(--ink); }
 .sign-off { font: 700 36px/1.1 var(--display) !important; }
 
 /* Controls */
