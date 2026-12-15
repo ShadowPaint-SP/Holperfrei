@@ -14,7 +14,7 @@
     "Sunken patch": "img/pothole-leonhard.jpg",
   };
   const KIND_TEXT = {
-    "Pothole": "Cut out and refill before someone hits it.",
+    "Pothole": "Cut the edges and patch before frost deepens it.",
     "Crack network": "Water is getting in. Patch the surface before frost.",
     "Long crack": "Seal it with hot bitumen on the next crew run.",
     "Edge break": "The edge is crumbling. Patch and reinforce it.",
@@ -39,12 +39,15 @@
   function drawMap(svg, data, opts) {
     svg.setAttribute("viewBox", opts.viewBox || `0 0 ${data.w} ${data.h}`);
     svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-    el("path", { d: data.river, class: "river" }, svg);
+    // The first waterway is the Elbe. The smaller branches run through the district.
+    const [elbe, ...branches] = data.river.split(/ (?=M)/);
+    el("path", { d: elbe, class: "river elbe" }, svg);
+    el("path", { d: branches.join(" "), class: "river" }, svg);
     el("path", { d: data.minor, class: "minor" }, svg);
     el("path", { d: data.major, class: "major" }, svg);
-    const water = el("text", { x: 150, y: 960, class: "map-label water" }, svg);
+    const water = el("text", { x: 1170, y: 766, transform: "rotate(-30 1170 766)", class: "map-label water" }, svg);
     water.textContent = "Elbe";
-    const area = el("text", { x: 800, y: 200, class: "map-label" }, svg);
+    const area = el("text", { x: 670, y: 244, class: "map-label" }, svg);
     area.textContent = "Äußere Neustadt";
 
     const others = el("g", { class: "other" }, svg);
@@ -74,63 +77,77 @@
     map.done.style.strokeDashoffset = `${map.length - len}`;
   }
 
-  // Hero: one truck drives its route once on load; damage appears and the fix list ranks it.
   function initHero() {
     const svg = document.querySelector("[data-hero-map]");
-    if (!svg || !window.HOLPERFREI_MAP) return;
+    if (!svg) return;
     const data = window.HOLPERFREI_MAP;
-    const map = drawMap(svg, data, { viewBox: "330 150 820 760" });
+    const map = drawMap(svg, data, { viewBox: "240 130 1060 740" });
     const list = document.querySelector("[data-fix-list]");
     const km = document.querySelector("[data-km]");
     const replay = document.querySelector("[data-replay]");
-    const DURATION = 16000;
-    let raf = 0;
+    const preview = document.querySelector("[data-preview]");
+    const samplePhotos = {
+      "Böhmische Straße": "img/pothole-water.jpg",
+      "Kamenzer Straße": "img/stage-3-pothole.jpg",
+      "Katharinenstraße": "img/pothole-leonhard.jpg",
+    };
+    const ranked = data.damages.map((d, i) => ({ ...d, i })).sort((a, b) => b.sev - a.sev);
+    document.querySelector("[data-count]").textContent = ranked.length + " findings";
+    let raf;
+    let selected;
 
     function render(at) {
       placeTruck(map, at);
-      const found = [];
-      data.damages.forEach((d, i) => {
-        const on = d.at <= at;
-        map.marks[i].classList.toggle("on", on);
-        if (on) found.push(d);
+      map.marks.forEach((mark, i) => {
+        mark.classList.toggle("on", data.damages[i].at <= at);
+        mark.classList.toggle("focus", at === 1 && selected.i === i);
       });
-      if (list.childElementCount !== found.length) {
-        // Ranked: worst first, then in the order found.
-        found.sort((a, b) => b.sev - a.sev || a.at - b.at);
-        const newest = data.damages.filter((d) => d.at <= at).pop();
-        list.replaceChildren(...found.slice(0, 6).map((d) => {
-          const li = document.createElement("li");
-          if (d !== newest) li.style.animation = "none";
-          li.append(sevDot(d.sev));
-          const where = document.createElement("span");
-          where.className = "where";
-          where.textContent = d.street;
-          const what = document.createElement("span");
-          what.className = "what";
-          what.textContent = d.kind;
-          li.append(where, what);
-          li.title = SEV_NAME[d.sev];
-          return li;
-        }));
-      }
       km.textContent = (data.routeKm * at).toFixed(1);
     }
 
-    function play() {
+    function inspect(d) {
       cancelAnimationFrame(raf);
-      if (reduceMotion) return render(1);
-      const start = performance.now();
-      const tick = (now) => {
-        const t = Math.min(1, (now - start) / DURATION);
-        render(t);
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      list.replaceChildren();
-      raf = requestAnimationFrame(tick);
+      selected = d;
+      rows.forEach((button, i) => button.setAttribute("aria-pressed", String(ranked[i] === d)));
+      const photo = d.kind === "Pothole" && samplePhotos[d.street];
+      preview.src = photo || KIND_PHOTO[d.kind];
+      preview.alt = "Example of " + d.kind.toLowerCase();
+      document.querySelector("[data-defect]").textContent = d.kind + " · " + SEV_NAME[d.sev];
+      document.querySelector("[data-action]").textContent = KIND_TEXT[d.kind];
+      map.marks[d.i].parentNode.append(map.marks[d.i]);
+      render(1);
     }
 
-    replay.addEventListener("click", play);
-    play();
+    const rows = ranked.map((d) => {
+      const row = document.createElement("li");
+      const button = document.createElement("button");
+      const street = document.createElement("b");
+      street.textContent = d.street;
+      const kind = document.createElement("span");
+      kind.textContent = d.kind;
+      button.append(sevDot(d.sev), street, kind);
+      button.setAttribute("aria-label", [d.street, d.kind, SEV_NAME[d.sev]].join(", "));
+      button.addEventListener("click", () => inspect(d));
+      row.append(button);
+      list.append(row);
+      return button;
+    });
+    inspect(ranked[0]);
+
+    replay.addEventListener("click", () => {
+      cancelAnimationFrame(raf);
+      if (reduceMotion) {
+        list.scrollTop = 0;
+        return inspect(ranked[0]);
+      }
+      const start = performance.now();
+      function tick(now) {
+        const at = Math.min(1, Math.max(0, now - start) / 10000);
+        render(at);
+        if (at < 1) raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    });
   }
 
   // How-it-works: the same map, fully driven, with a filterable ranked list.
@@ -207,18 +224,44 @@
     render();
   }
 
-  // Six years of road checks, one square per week.
   function initWeeks() {
-    document.querySelectorAll("[data-weeks]").forEach((grid) => {
-      const mode = grid.dataset.weeks;
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < 312; i++) {
-        const cell = document.createElement("i");
-        if (mode === "survey" && i === 0) cell.className = "survey";
-        frag.appendChild(cell);
+    const grid = document.querySelector("[data-years]");
+    if (!grid) return;
+    for (let year = 2021; year <= 2026; year++) {
+      const column = document.createElement("div");
+      column.className = "year";
+      column.textContent = year;
+      for (const mode of ["survey", "weekly"]) {
+        const weeks = document.createElement("div");
+        weeks.className = "weeks " + mode;
+        weeks.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 52; i++) {
+          const cell = document.createElement("i");
+          if (i < 9 || i >= 48) cell.classList.add("winter");
+          if ((year === 2021 || year === 2026) && i === 25) cell.classList.add("snapshot");
+          weeks.append(cell);
+        }
+        column.append(weeks);
       }
-      grid.appendChild(frag);
-    });
+      grid.append(column);
+    }
+  }
+
+  const fmt = (n) => "€" + Math.round(n).toLocaleString("en-GB");
+  const surveyRate = 208;
+
+  function initPresets() {
+    const sizes = document.querySelectorAll("[data-size]");
+    if (!sizes.length) return;
+    function select(button) {
+      sizes.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      const km = Number(button.dataset.size);
+      document.querySelector("[data-annual]").textContent = fmt(km * 75);
+      document.querySelector("[data-weekly]").textContent = fmt(km * 75 / 52);
+      document.querySelector("[data-survey]").textContent = fmt(km * surveyRate);
+    }
+    sizes.forEach(b => b.addEventListener("click", () => select(b)));
+    select(document.querySelector("[data-size][aria-pressed=true]"));
   }
 
   // Crack-to-pothole stages: pick a stage, see the photo, the effort and who notices.
@@ -231,12 +274,20 @@
     const texts = root.querySelectorAll("[data-stage-text]");
     const bar = root.querySelector(".effort-bar i");
     const dot = root.querySelector("[data-curve-dot]");
+    const toggle = root.querySelector("[data-overlay]");
+    toggle.addEventListener("click", () => {
+      const hidden = root.classList.toggle("raw");
+      toggle.setAttribute("aria-pressed", String(!hidden));
+    });
     const EFFORT = ["8%", "22%", "52%", "100%"];
     const DOT_X = [150, 390, 640, 860];
 
     function show(n) {
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
-      photos.forEach((p, i) => p.classList.toggle("on", i === n));
+      photos.forEach((p, i) => {
+        p.classList.toggle("on", i === n);
+        p.setAttribute("aria-hidden", String(i !== n));
+      });
       marks.forEach((m, i) => m.classList.toggle("on", i === n));
       texts.forEach((t, i) => (t.hidden = i !== n));
       bar.style.setProperty("--w", EFFORT[n]);
@@ -266,7 +317,7 @@
   function initCalc() {
     const form = document.querySelector("[data-calc]");
     if (!form) return;
-    const fmt = (n) => "€" + Math.round(n).toLocaleString("en-GB");
+
     const out = (k) => form.querySelector(`[data-out="${k}"]`);
     function update() {
       const km = Math.max(0, Number(form.km.value) || 0);
@@ -274,7 +325,7 @@
       const year = km * rate;
       out("year").textContent = fmt(year);
       out("week").textContent = fmt(year / 52);
-      out("survey").textContent = fmt(km * 208);
+      out("survey").textContent = fmt(km * surveyRate);
       out("checks").textContent = (km > 0 ? "52 a year" : "–");
     }
     form.addEventListener("input", update);
@@ -289,7 +340,38 @@
     btn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Close" : "Menu";
     });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        btn.click();
+        btn.focus();
+      }
+    });
+  }
+
+  function initScanStrip() {
+    const svg = document.querySelector("[data-scan-strip]");
+    if (!svg) return;
+    const wheelD = "M258.62 53.01C255.37 68.97 229.20 58.14 223.08 72.92L209.30 106.18C203.18 120.96 229.34 131.80 220.36 145.39A264 264 0 0 1 145.39 220.36C131.80 229.34 120.96 203.18 106.18 209.30L72.92 223.08C58.14 229.20 68.97 255.37 53.01 258.62A264 264 0 0 1 -53.01 258.62C-68.97 255.37 -58.14 229.20 -72.92 223.08L-106.18 209.30C-120.96 203.18 -131.80 229.34 -145.39 220.36A264 264 0 0 1 -220.36 145.39C-229.34 131.80 -203.18 120.96 -209.30 106.18L-223.08 72.92C-229.20 58.14 -255.37 68.97 -258.62 53.01A264 264 0 0 1 -258.62 -53.01C-255.37 -68.97 -229.20 -58.14 -223.08 -72.92L-209.30 -106.18C-203.18 -120.96 -229.34 -131.80 -220.36 -145.39A264 264 0 0 1 -145.39 -220.36C-131.80 -229.34 -120.96 -203.18 -106.18 -209.30L-72.92 -223.08C-58.14 -229.20 -68.97 -255.37 -53.01 -258.62A264 264 0 0 1 53.01 -258.62C68.97 -255.37 58.14 -229.20 72.92 -223.08L106.18 -209.30C120.96 -203.18 131.80 -229.34 145.39 -220.36A264 264 0 0 1 220.36 -145.39C229.34 -131.80 203.18 -120.96 209.30 -106.18L223.08 -72.92C229.20 -58.14 255.37 -68.97 258.62 -53.01A264 264 0 0 1 258.62 53.01ZM-125 0a125 125 0 1 0 250 0a125 125 0 1 0 -250 0Z";
+    const roadD = "M116 609H169C288 609 310 726 448 726S608 609 727 609H780a43 43 0 0 1 0 86H727C635 695 605 812 448 812S261 695 169 695H116a43 43 0 0 1 0-86Z";
+    const cols = 26, rows = 2, cellW = 54, cellH = 50, scale = 0.043;
+    const startX = (1440 - cols * cellW) / 2;
+    const startY = (108 - rows * cellH) / 2;
+    const hits = new Set(["2,0", "6,1", "10,0", "13,1", "17,0", "21,1", "24,0"]);
+    const frag = document.createDocumentFragment();
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const hit = hits.has(`${c},${r}`);
+        const x = startX + c * cellW + (cellW - 896 * scale) / 2;
+        const y = startY + r * cellH + (cellH - 896 * scale) / 2;
+        const g = el("g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale})` });
+        el("path", { "fill-rule": "evenodd", transform: "translate(448 335)", d: wheelD, fill: hit ? "#f2f2ec" : "#2c3135" }, g);
+        el("path", { d: roadD, fill: hit ? "#f67324" : "#353b40" }, g);
+        frag.appendChild(g);
+      }
+    }
+    svg.appendChild(frag);
   }
 
   initNav();
@@ -297,5 +379,7 @@
   initMapDemo();
   initWeeks();
   initStages();
+  initPresets();
   initCalc();
+  initScanStrip();
 })();

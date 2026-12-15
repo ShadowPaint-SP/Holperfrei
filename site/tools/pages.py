@@ -31,7 +31,7 @@ page("how-it-works.html", "How Holperfrei works",
     <section class="page-head street">
       <div class="wrap">
         <h1>From garbage route to repair list.</h1>
-        <p class="lead">The trucks drive every street anyway. We add a camera box, and the city gets a map of every crack and pothole each week.</p>
+        <p class="lead">We add a camera box to existing garbage trucks. Each week the city gets a ranked map of damage on the routes driven.</p>
       </div>
     </section>
 
@@ -40,14 +40,14 @@ page("how-it-works.html", "How Holperfrei works",
         <figure class="truck-photo">
           <div class="frame">
             <img src="img/truck.jpg" alt="An orange garbage truck at the kerb">
-            <span class="bbox s-cam" style="left:77%;top:33%;width:11%;height:13%" aria-hidden="true"><em>Camera box</em></span>
+            <span class="bbox s-cam" style="left:77%;top:33%;width:11%;height:13%" aria-hidden="true"><em>Proposed mount</em></span>
           </div>
           <figcaption class="credit">Photo: JoachimKohler-HB, CC BY-SA 4.0.</figcaption>
         </figure>
         <div>
           <h2 id="box-title" style="margin-bottom:28px">The camera box</h2>
           <div class="facts">
-            <div><h3>Dashcam sized</h3><p>Mounted behind the windscreen. The driver does nothing.</p></div>
+            <div><h3>Dashcam sized</h3><p>The pilot tests windscreen and low mounts. Drivers follow their usual routes.</p></div>
             <div><h3>Runs on the truck</h3><p>Powered by the truck. We install and maintain it.</p></div>
             <div><h3>Thinks on board</h3><p>The AI runs inside the box. Only photos of damage are uploaded.</p></div>
             <div><h3>Private by design</h3><p>Faces and number plates are blurred before anything leaves the truck.</p></div>
@@ -82,7 +82,7 @@ page("how-it-works.html", "How Holperfrei works",
       <div class="wrap">
         <div class="section-head">
           <h2 id="types-title">What it finds</h2>
-          <p class="lead">Each find gets a type, a box and an urgency rank, so crews know where to go first.</p>
+          <p class="lead">The boxes and scores are illustrative. City inspectors will help measure detection accuracy in the pilot.</p>
         </div>
         <div class="gallery">
           <figure><div class="frame"><img src="img/crack-long.jpg" alt="Long cracks in asphalt with weeds growing" loading="lazy"><span class="bbox s1" style="left:30%;top:12%;width:45%;height:80%"><em>Long crack 0.90</em></span></div>
@@ -125,7 +125,7 @@ page("for-cities.html", "Holperfrei for cities",
      "Weekly road damage maps for city road departments, priced per kilometre of road.", """
     <section class="page-head street">
       <div class="wrap">
-        <h1>Know every street. Every week.</h1>
+        <h1>Plan street repairs every week.</h1>
         <p class="lead">For road departments that keep hundreds of kilometres safe with few staff. No survey vehicle, no staff driving around, no hardware to buy.</p>
       </div>
     </section>
@@ -135,7 +135,7 @@ page("for-cities.html", "Holperfrei for cities",
         <h2 id="why-title" style="margin-bottom:48px">What changes for your department</h2>
         <div class="facts three">
           <div><h3>Repair while it's cheap</h3><p>See cracks before winter turns them into potholes. Send one crew to a whole cluster.</p></div>
-          <div><h3>Proof you inspected</h3><p>A weekly, timestamped record for every street, for your Verkehrssicherungspflicht.</p></div>
+          <div><h3>Proof you inspected</h3><p>A weekly, timestamped record of the streets covered, for your Verkehrssicherungspflicht.</p></div>
           <div><h3>Arguments for the council</h3><p>Ranked repair lists, before-and-after photos and reports, ready to present.</p></div>
         </div>
       </div>
@@ -178,7 +178,7 @@ page("for-cities.html", "Holperfrei for cities",
           <table class="vs" style="color:var(--marking)">
             <thead><tr><th></th><th>Holperfrei</th><th>Smartphone in city cars</th><th>Survey vehicle</th></tr></thead>
             <tbody>
-              <tr><th>How often</th><td class="us">Every street, every week</td><td>When staff drive, often twice a year</td><td>Once every few years</td></tr>
+              <tr><th>How often</th><td class="us">Weekly reports on routes driven</td><td>When staff drive, often twice a year</td><td>Once every few years</td></tr>
               <tr><th>Extra effort</th><td class="us">None</td><td>City staff drive the routes</td><td>Contractor vehicle</td></tr>
               <tr><th>Price</th><td class="us">€75 per km a year</td><td>About €100 per km a year</td><td>€50 to €208 per km, per survey</td></tr>
             </tbody>
@@ -192,7 +192,7 @@ page("for-cities.html", "Holperfrei for cities",
       <div class="wrap">
         <div class="section-head">
           <h2 id="pilot-steps">Start with a pilot</h2>
-          <p class="lead">Three months, one district, a few trucks, paid by grants. Your department needs no budget and no tender to try it.</p>
+          <p class="lead">Three months, one district, a few trucks. We’re seeking grant funding so the city can try it without a tender.</p>
         </div>
         <ol class="steps row">
           <li><h3>We show you your roads</h3><p>We drive one district ourselves and bring you a map of your own potholes.</p></li>
