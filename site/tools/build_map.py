@@ -1,12 +1,13 @@
-"""Builds site/js/map-data.js from an OpenStreetMap export of Dresden Äußere Neustadt.
+"""Builds site/public/js/map-data.js from an OpenStreetMap export of Dresden Äußere Neustadt.
 
 Usage:
   curl -s --data-urlencode 'data=[out:json];(way["highway"~"^(primary|secondary|tertiary|residential|unclassified|living_street|pedestrian)$"](51.058,13.735,51.074,13.768);way["waterway"="river"](51.050,13.725,51.080,13.780););out geom;' \
     https://overpass-api.de/api/interpreter -o neustadt.json
-  python3 site/tools/build_map.py neustadt.json > site/js/map-data.js
+  python3 site/tools/build_map.py site/tools/neustadt.json > site/public/js/map-data.js
 
 The damage points are invented sample data for the demo, not measurements.
 """
+from collections import defaultdict
 import heapq
 import json
 import math
@@ -16,11 +17,24 @@ import sys
 LAT0, LON0, LAT1, LON1 = 51.058, 13.735, 51.074, 13.768
 W, H = 1300, 1000
 
-# Truck route waypoints in normalised map coordinates (x, y), visited in order.
-WAYPOINTS = [
-    (0.43, 0.30), (0.47, 0.40), (0.49, 0.58), (0.56, 0.57), (0.63, 0.62),
-    (0.62, 0.33), (0.72, 0.35), (0.78, 0.47), (0.56, 0.47), (0.42, 0.48),
-    (0.54, 0.60), (0.54, 0.66),
+# Realistic serpentine garbage-truck sweep through Äußere Neustadt (zero repeated street segments).
+INTERSECTIONS = [
+    ("Königsbrücker Straße", "Jordanstraße"),
+    ("Jordanstraße", "Alaunstraße"),
+    ("Alaunstraße", "Katharinenstraße"),
+    ("Katharinenstraße", "Königsbrücker Straße"),
+    ("Königsbrücker Straße", "Louisenstraße"),
+    ("Louisenstraße", "Rothenburger Straße"),
+    ("Rothenburger Straße", "Görlitzer Straße"),
+    ("Görlitzer Straße", "Sebnitzer Straße"),
+    ("Sebnitzer Straße", "Kamenzer Straße"),
+    ("Kamenzer Straße", "Bischofsweg"),
+    ("Bischofsweg", "Prießnitzstraße"),
+    ("Prießnitzstraße", "Louisenstraße"),
+    ("Louisenstraße", "Kamenzer Straße"),
+    ("Martin-Luther-Straße", "Böhmische Straße"),
+    ("Böhmische Straße", "Rothenburger Straße"),
+    ("Rothenburger Straße", "Bautzner Straße"),
 ]
 MINOR = {"residential", "unclassified", "living_street"}
 
@@ -37,6 +51,7 @@ def main():
     data = json.load(open(sys.argv[1]))
     major, minor, river = [], [], []
     graph, coord, street_of = {}, {}, {}
+    node_streets = defaultdict(set)
     for e in data["elements"]:
         tags = e.get("tags", {})
         pts = [proj(p["lat"], p["lon"]) for p in e["geometry"]]
@@ -49,16 +64,20 @@ def main():
         name = tags.get("name", "")
         for nid, pt in zip(e["nodes"], pts):
             coord[nid] = pt
+            if name:
+                node_streets[nid].add(name)
         for a, b in zip(e["nodes"], e["nodes"][1:]):
             dist = math.dist(coord[a], coord[b])
             graph.setdefault(a, []).append((b, dist))
             graph.setdefault(b, []).append((a, dist))
             street_of[(a, b)] = street_of[(b, a)] = name
 
-    def nearest(x, y):
-        return min(graph, key=lambda n: math.dist(coord[n], (x * W, y * H)))
+    def intersection(s1, s2):
+        hits = [n for n, st in node_streets.items() if s1 in st and s2 in st]
+        assert hits, f"Missing intersection: {s1} x {s2}"
+        return hits[0]
 
-    def shortest(src, dst):
+    def shortest(src, dst, used_edges):
         prev, best, heap = {}, {src: 0}, [(0, src)]
         while heap:
             d, n = heapq.heappop(heap)
@@ -67,18 +86,26 @@ def main():
             if d > best[n]:
                 continue
             for m, w in graph[n]:
-                if d + w < best.get(m, 1e18):
-                    best[m], prev[m] = d + w, n
-                    heapq.heappush(heap, (d + w, m))
+                edge = (min(n, m), max(n, m))
+                cost = w + (1e6 if edge in used_edges else 0)
+                if d + cost < best.get(m, 1e18):
+                    best[m], prev[m] = d + cost, n
+                    heapq.heappush(heap, (d + cost, m))
         out = [dst]
         while out[-1] != src:
             out.append(prev[out[-1]])
         return out[::-1]
 
-    nodes = [nearest(x, y) for x, y in WAYPOINTS]
+    nodes = [intersection(s1, s2) for s1, s2 in INTERSECTIONS]
     route = [nodes[0]]
+    used_edges = set()
     for a, b in zip(nodes, nodes[1:]):
-        route += shortest(a, b)[1:]
+        seg = shortest(a, b, used_edges)
+        for u, v in zip(seg, seg[1:]):
+            edge = (min(u, v), max(u, v))
+            assert edge not in used_edges, f"Route repeated an edge on {street_of.get((u, v))}"
+            used_edges.add(edge)
+        route += seg[1:]
     route_pts = [coord[n] for n in route]
 
     # Sample damage along the route, spaced evenly, with a fixed seed.

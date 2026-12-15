@@ -1,39 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Holperfrei</title>
-  <meta name="description" content="Holperfrei is a team of computer science students from TU Dresden.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="icon" href="img/favicon.ico" sizes="any">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="manifest" href="img/site.webmanifest">
-  <meta name="theme-color" content="#202426">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Holperfrei home">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html" aria-current="page">About us</a>
-      </nav>
-      <a class="btn btn-truck btn-small" href="for-cities.html#pilot">Start a pilot</a>
-    </div>
-  </header>
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
 
-  <main>
-
-    <section class="page-head street">
+<BaseLayout
+  title="About Holperfrei"
+  description="Holperfrei is a team of computer science students from TU Dresden."
+>
+<section class="page-head street">
       <div class="wrap">
         <h1>We're Holperfrei.</h1>
         <p class="lead">Computer science students from TU Dresden. Holperfrei is German for free of bumps, which is what we want Dresden's streets to be.</p>
@@ -43,7 +16,7 @@
     <section class="section office" aria-labelledby="why-dd">
       <div class="wrap split">
         <figure>
-          <img class="tall" src="img/dresden-srd.jpg" alt="A city cleaning worker in front of the Frauenkirche in Dresden" loading="lazy">
+          <img class="tall" src="/img/dresden-srd.jpg" alt="A city cleaning worker in front of the Frauenkirche in Dresden" loading="lazy">
           <figcaption class="credit">Photo: Slick, CC0.</figcaption>
         </figure>
         <div>
@@ -84,24 +57,4 @@
         <p class="lead" style="margin-top:56px">Talk to us after the pitch, or find us at the Faculty of Computer Science, TU Dresden.</p>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <span>Computer science students from TU Dresden.</span>
-      <nav aria-label="Footer">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html">About us</a>
-        <a href="credits.html">Image credits</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="js/site.js"></script>
-</body>
-</html>
+</BaseLayout>

@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Holperfrei"
+  description="Cameras on garbage trucks check Dresden streets on regular rounds. The city gets a weekly map of road damage, ranked by urgency." includeMapData
+>
+<section class="hero street" aria-labelledby="hero-title">
+      <div class="wrap dispatch">
+        <div class="hero-copy">
+          <h1 id="hero-title">We find potholes<br> before you do.</h1>
+          <p>Garbage trucks already cover residential streets on their regular rounds. Our on-board AI spots road damage and gives city crews a weekly repair list ranked by urgency.</p>
+          <div class="actions">
+            <a class="btn btn-truck" href="/for-cities#pilot">Start a pilot</a>
+            <a class="btn btn-line" href="/how-it-works">See how it works</a>
+          </div>
+          <div class="proof">
+            <div><b>Weekly</b>street reports</div>
+            <div><b>€75 / km / yr</b>hardware included</div>
+            <div><b>On-device</b>face &amp; plate blur</div>
+          </div>
+        </div>
+        <div class="dispatch-board">
+          <div class="atlas">
+            <svg class="route-map" data-hero-map role="img" aria-label="Four-kilometre sample collection route through Äußere Neustadt in Dresden"></svg>
+            <div class="map-tools">
+              <span>Sample data · Äußere Neustadt</span>
+              <button data-replay><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 2 6"/></svg>Replay route</button>
+            </div>
+            <span class="distance"><span data-km>3.4</span> / 3.4 km driven</span>
+            <a class="attribution" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+          </div>
+          <aside class="fix-list">
+            <div>
+              <header><h2>Monday fix list</h2><span data-count></span></header>
+              <ol data-fix-list></ol>
+            </div>
+            <div class="inspection" aria-live="polite">
+              <img data-preview alt="">
+              <strong data-defect></strong>
+              <span data-action></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap survey" aria-labelledby="survey-title">
+      <div class="spread">
+        <h2 id="survey-title">Dresden paid €380,000 for one picture of its roads.</h2>
+        <p>Dresden surveyed its roads in 2015, 2021 and 2026. In the five or six years between surveys, frost can turn a crack into a pothole. Sometimes the first warning is a complaint or a crash.</p>
+      </div>
+      <figure class="matrix">
+        <figcaption>Six years of inspections <span>Each square represents one week</span></figcaption>
+        <div class="years" data-years>
+          <div class="axis"><b>Today</b>2 surveys</div>
+          <div class="axis"><b>With Holperfrei</b>312 reports</div>
+        </div>
+        <div class="matrix-key"><span>Formal survey</span><span>Weekly report</span><span>Winter weeks</span></div>
+      </figure>
+      <p class="small">Illustrative timing, 52 weeks per year. That’s about 300 weekly reports between formal surveys. Each report covers the routes driven that week. Some residential streets are collected fortnightly.</p>
+    </section>
+
+    <section class="section street repair" aria-labelledby="stages-title">
+      <div class="wrap" data-stages>
+        <h2 id="stages-title">A crack is cheap to fix. A pothole isn't.</h2>
+        <div class="stage-picker" role="group" aria-label="Damage stage">
+          <button data-stage>Hairline crack</button>
+          <button data-stage>Crack network</button>
+          <button data-stage>Pothole</button>
+          <button data-stage>Broken road</button>
+        </div>
+        <div class="stages">
+          <div>
+          <figure class="stage-photo">
+            <img src="/img/stage-1-crack.jpg" alt="A star-shaped hairline crack in asphalt" class="on">
+            <img src="/img/stage-2-network.jpg" alt="A network of cracks spreading across a road lane" loading="lazy">
+            <img src="/img/stage-3-pothole.jpg" alt="A pothole on Reichenbachstraße in Dresden" loading="lazy">
+            <img src="/img/stage-4-broken.jpg" alt="A street full of potholes and patches" loading="lazy">
+            <div class="boxes on"><span class="bbox s1" style="left:25%;top:21%;width:44%;height:56%"><em>Crack 0.91</em></span></div>
+            <div class="boxes"><span class="bbox s2" style="left:61%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
+            <div class="boxes"><span class="bbox s3" style="left:26%;top:41%;width:46%;height:32%"><em>Pothole 0.96</em></span></div>
+            <div class="boxes"><span class="bbox s3" style="left:11%;top:54%;width:20%;height:44%"><em>Pothole 0.97</em></span><span class="bbox s3" style="left:24%;top:9%;width:14%;height:35%"><em>Pothole 0.93</em></span><span class="bbox s3" style="left:58%;top:58%;width:10%;height:14%"><em>Pothole 0.89</em></span><span class="bbox s2" style="left:82%;top:60%;width:9%;height:14%"><em>Pothole 0.81</em></span></div>
+          </figure>
+            <div class="overlay-tools">
+              <button data-overlay aria-pressed="true">AI overlay</button>
+              <span>Example photos · Illustrative boxes and scores</span>
+            </div>
+          </div>
+          <div class="stage-info">
+            <div class="curve">
+              <h3>Road condition over time</h3>
+              <div class="zones"><span>Early window · Holperfrei</span><span>Reactive zone · Today</span></div>
+              <svg viewBox="0 0 1000 300" role="img" aria-label="Illustrative curve showing accelerating surface deterioration over time">
+                <path d="M0 75H1000M0 150H1000M0 225H1000M500 0V300" stroke="#626668" stroke-dasharray="6 6" fill="none" stroke-width="2"/>
+                <path class="line" d="M0 35C560 40 620 100 760 194S930 265 1000 278"/>
+                <circle data-curve-dot r="16" fill="var(--truck)" stroke="var(--ink)" stroke-width="6"/>
+              </svg>
+            </div>
+            <div aria-live="polite">
+              <div data-stage-text><h3>Seal in minutes</h3><p>A crew can fill a fine crack with hot bitumen in minutes, keeping water out before it freezes.</p></div>
+              <div data-stage-text hidden><h3>Patch before frost</h3><p>Water is getting under the asphalt. Patch the surface before another freeze breaks it open.</p></div>
+              <div data-stage-text hidden><h3>Up to €200 per hole</h3><p>Cut the edges and refill the hole. Riders face a hazard and the city may face liability claims.</p></div>
+              <div data-stage-text hidden><h3>Close and rebuild</h3><p>Crews may have to close the road for days to mill and resurface the entire stretch.</p></div>
+            </div>
+            <div class="effort">Repair effort<div class="effort-bar"><i></i></div></div>
+            <p class="small"><a href="https://www.sciencedaily.com/releases/2019/01/190115124451.htm">Rutgers research</a> puts potential savings from preventive road maintenance at 10–30%. The Dresden pilot will measure detection accuracy alongside city inspectors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap fleet" aria-labelledby="how-title">
+      <div class="how">
+        <div>
+          <h2 id="how-title">The trucks are already there. We just give them eyes.</h2>
+          <p>A compact camera kit runs on vehicle power. Drivers follow their usual routes. No extra staff or vehicles needed.</p>
+          <p>AI blurs faces and number plates on the truck. Only frames showing defects leave the vehicle.</p>
+        </div>
+        <figure class="truck-photo">
+          <div class="frame">
+            <img src="/img/truck.jpg" alt="Orange municipal garbage truck with proposed camera positions at the windscreen and bumper" loading="lazy">
+            <span class="mount high">Windscreen</span><span class="mount low">Low mount</span>
+          </div>
+          <figcaption class="credit">The pilot will test both camera angles. Photo by JoachimKohler-HB, CC BY-SA 4.0.</figcaption>
+        </figure>
+      </div>
+      <div class="ledger">
+        <div><h3>For city road departments</h3>
+          <ul><li>Weekly repair list ranked by urgency</li><li>Timestamped inspection log for <span lang="de">Verkehrssicherungspflicht</span></li><li>Nearby repairs grouped into one crew visit</li><li>Open data feed designed for Dresden’s open-source road software</li></ul>
+        </div>
+        <div><h3>For waste fleet partners</h3>
+          <ul><li>Pay nothing and receive <b>€300 per truck per year</b></li><li>Free dashcam for accident disputes</li><li>Alerts for overflowing bins and illegal dumping from the same camera</li><li>We install and maintain the kit. Drivers do no extra work.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap economics" aria-labelledby="price-title">
+      <div class="sheet">
+        <h2 id="price-title">One yearly subscription per kilometre of road.</h2>
+        <div class="presets" role="group" aria-label="Road network size">
+          <button data-size="150">Small town <span>150 km</span></button>
+          <button data-size="450">Mid-sized city <span>450 km</span></button>
+          <button data-size="1440" aria-pressed="true">Dresden <span>1,440 km</span></button>
+        </div>
+        <div class="figures" aria-live="polite">
+          <div>Holperfrei Pro per year<b data-annual></b>€75/km including cameras and fleet fees</div>
+          <div>Per weekly pass<b data-weekly></b>52 reports a year, coverage varies by route</div>
+          <div>One formal survey<b data-survey></b>One snapshot at Dresden’s 2026 rate of €208/km</div>
+        </div>
+        <p class="small">Dresden’s €380,000 survey measured 1,830 km. Estimates above use the selected road length. Formal surveys and visual checks differ in scope. Allow about €2,500 for one-time setup.</p>
+        <div class="balance">
+          <p>Saving 1% of Dresden’s €11.2 million annual road and bridge maintenance budget would cover the €108,000 yearly subscription.</p>
+          <a class="btn btn-line" href="/for-cities#calc-title">Calculate costs and compare tiers</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot-band" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <h2 id="pilot-title">Three months, one district, a few trucks.</h2>
+        <ol>
+          <li><h3>Baseline drive</h3>Compare detections with city inspectors on the same streets in Dresden.</li>
+          <li><h3>Three months live</h3>Review the map every Monday. We’re seeking grant funding so the city can try it without a tender.</li>
+          <li><h3>Your decision</h3>Review accuracy and coverage. Subscribe or stop and keep all your data.</li>
+        </ol>
+        <div class="actions"><a class="btn btn-truck" href="/for-cities#pilot">Plan a pilot with us</a><a href="/about#contact">Meet the TU Dresden team</a></div>
+      </div>
+    </section>
+</BaseLayout>

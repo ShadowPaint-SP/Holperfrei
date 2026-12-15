@@ -1,41 +1,14 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Holperfrei for cities</title>
-  <meta name="description" content="Weekly road damage maps for city road departments, priced per kilometre of road.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="icon" href="img/favicon.ico" sizes="any">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="manifest" href="img/site.webmanifest">
-  <meta name="theme-color" content="#202426">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Holperfrei home">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html" aria-current="page">For cities</a>
-        <a href="about.html">About us</a>
-      </nav>
-      <a class="btn btn-truck btn-small" href="for-cities.html#pilot">Start a pilot</a>
-    </div>
-  </header>
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
 
-  <main>
-
-    <section class="page-head street">
+<BaseLayout
+  title="Holperfrei for cities"
+  description="Weekly road damage maps for city road departments, priced per kilometre of road."
+>
+<section class="page-head street">
       <div class="wrap">
-        <h1>Know every street. Every week.</h1>
+        <h1>Plan street repairs every week.</h1>
         <p class="lead">For road departments that keep hundreds of kilometres safe with few staff. No survey vehicle, no staff driving around, no hardware to buy.</p>
       </div>
     </section>
@@ -45,7 +18,7 @@
         <h2 id="why-title" style="margin-bottom:48px">What changes for your department</h2>
         <div class="facts three">
           <div><h3>Repair while it's cheap</h3><p>See cracks before winter turns them into potholes. Send one crew to a whole cluster.</p></div>
-          <div><h3>Proof you inspected</h3><p>A weekly, timestamped record for every street, for your Verkehrssicherungspflicht.</p></div>
+          <div><h3>Proof you inspected</h3><p>A weekly, timestamped record of the streets covered, for your Verkehrssicherungspflicht.</p></div>
           <div><h3>Arguments for the council</h3><p>Ranked repair lists, before-and-after photos and reports, ready to present.</p></div>
         </div>
       </div>
@@ -88,7 +61,7 @@
           <table class="vs" style="color:var(--marking)">
             <thead><tr><th></th><th>Holperfrei</th><th>Smartphone in city cars</th><th>Survey vehicle</th></tr></thead>
             <tbody>
-              <tr><th>How often</th><td class="us">Every street, every week</td><td>When staff drive, often twice a year</td><td>Once every few years</td></tr>
+              <tr><th>How often</th><td class="us">Weekly reports on routes driven</td><td>When staff drive, often twice a year</td><td>Once every few years</td></tr>
               <tr><th>Extra effort</th><td class="us">None</td><td>City staff drive the routes</td><td>Contractor vehicle</td></tr>
               <tr><th>Price</th><td class="us">€75 per km a year</td><td>About €100 per km a year</td><td>€50 to €208 per km, per survey</td></tr>
             </tbody>
@@ -102,34 +75,14 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="pilot-steps">Start with a pilot</h2>
-          <p class="lead">Three months, one district, a few trucks, paid by grants. Your department needs no budget and no tender to try it.</p>
+          <p class="lead">Three months, one district, a few trucks. We’re seeking grant funding so the city can try it without a tender.</p>
         </div>
         <ol class="steps row">
           <li><h3>We show you your roads</h3><p>We drive one district ourselves and bring you a map of your own potholes.</p></li>
           <li><h3>Three months on the trucks</h3><p>A few trucks carry camera boxes. You get the weekly map and fix list.</p></li>
           <li><h3>You decide</h3><p>Switch to a subscription, or stop. You keep the data either way.</p></li>
         </ol>
-        <div class="actions"><a class="btn btn-truck" href="about.html#contact">Talk to us about a pilot</a></div>
+        <div class="actions"><a class="btn btn-truck" href="/about#contact">Talk to us about a pilot</a></div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <span>Computer science students from TU Dresden.</span>
-      <nav aria-label="Footer">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html">About us</a>
-        <a href="credits.html">Image credits</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="js/site.js"></script>
-</body>
-</html>
+</BaseLayout>
