@@ -1,39 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How Holperfrei works</title>
-  <meta name="description" content="A camera box on garbage trucks finds road damage and the city gets a weekly, ranked map.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="icon" href="img/favicon.ico" sizes="any">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="manifest" href="img/site.webmanifest">
-  <meta name="theme-color" content="#202426">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Holperfrei home">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
-        <a href="how-it-works.html" aria-current="page">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html">About us</a>
-      </nav>
-      <a class="btn btn-truck btn-small" href="for-cities.html#pilot">Start a pilot</a>
-    </div>
-  </header>
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
 
-  <main>
-
-    <section class="page-head street">
+<BaseLayout
+  title="How Holperfrei works"
+  description="A camera box on garbage trucks finds road damage and the city gets a weekly, ranked map." includeMapData
+>
+<section class="page-head street">
       <div class="wrap">
         <h1>From garbage route to repair list.</h1>
         <p class="lead">We add a camera box to existing garbage trucks. Each week the city gets a ranked map of damage on the routes driven.</p>
@@ -44,7 +17,7 @@
       <div class="wrap how">
         <figure class="truck-photo">
           <div class="frame">
-            <img src="img/truck.jpg" alt="An orange garbage truck at the kerb">
+            <img src="/img/truck.jpg" alt="An orange garbage truck at the kerb">
             <span class="bbox s-cam" style="left:77%;top:33%;width:11%;height:13%" aria-hidden="true"><em>Proposed mount</em></span>
           </div>
           <figcaption class="credit">Photo: JoachimKohler-HB, CC BY-SA 4.0.</figcaption>
@@ -90,17 +63,17 @@
           <p class="lead">The boxes and scores are illustrative. City inspectors will help measure detection accuracy in the pilot.</p>
         </div>
         <div class="gallery">
-          <figure><div class="frame"><img src="img/crack-long.jpg" alt="Long cracks in asphalt with weeds growing" loading="lazy"><span class="bbox s1" style="left:30%;top:12%;width:45%;height:80%"><em>Long crack 0.90</em></span></div>
+          <figure><div class="frame"><img src="/img/crack-long.jpg" alt="Long cracks in asphalt with weeds growing" loading="lazy"><span class="bbox s1" style="left:30%;top:12%;width:45%;height:80%"><em>Long crack 0.90</em></span></div>
             <figcaption><b><span class="sev sev-1"></span>Long crack</b><span>Watch. Seal it on the next crew run.</span></figcaption></figure>
-          <figure><div class="frame"><img src="img/stage-1-crack.jpg" alt="A star-shaped crack in asphalt" loading="lazy"><span class="bbox s1" style="left:25%;top:21%;width:44%;height:56%"><em>Crack 0.91</em></span></div>
+          <figure><div class="frame"><img src="/img/stage-1-crack.jpg" alt="A star-shaped crack in asphalt" loading="lazy"><span class="bbox s1" style="left:25%;top:21%;width:44%;height:56%"><em>Crack 0.91</em></span></div>
             <figcaption><b><span class="sev sev-1"></span>Star crack</b><span>Watch. Cheap to seal while it's small.</span></figcaption></figure>
-          <figure><div class="frame"><img src="img/stage-2-network.jpg" alt="A network of cracks across a lane" loading="lazy"><span class="bbox s2" style="left:65%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
+          <figure><div class="frame"><img src="/img/stage-2-network.jpg" alt="A network of cracks across a lane" loading="lazy"><span class="bbox s2" style="left:65%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
             <figcaption><b><span class="sev sev-2"></span>Crack network</b><span>Plan repair. Patch it before frost.</span></figcaption></figure>
-          <figure><div class="frame"><img src="img/crack-edge.jpg" alt="Asphalt breaking at the road edge" loading="lazy"><span class="bbox s2" style="left:3%;top:22%;width:94%;height:50%"><em>Edge break 0.86</em></span></div>
+          <figure><div class="frame"><img src="/img/crack-edge.jpg" alt="Asphalt breaking at the road edge" loading="lazy"><span class="bbox s2" style="left:3%;top:22%;width:94%;height:50%"><em>Edge break 0.86</em></span></div>
             <figcaption><b><span class="sev sev-2"></span>Edge break</b><span>Plan repair. The edge is crumbling.</span></figcaption></figure>
-          <figure><div class="frame"><img src="img/pothole-lingner.jpg" alt="A pothole on Lingnerallee in Dresden" loading="lazy"><span class="bbox s3" style="left:28%;top:32%;width:32%;height:30%"><em>Pothole 0.95</em></span></div>
+          <figure><div class="frame"><img src="/img/pothole-lingner.jpg" alt="A pothole on Lingnerallee in Dresden" loading="lazy"><span class="bbox s3" style="left:28%;top:32%;width:32%;height:30%"><em>Pothole 0.95</em></span></div>
             <figcaption><b><span class="sev sev-3"></span>Pothole, Lingnerallee</b><span>Fix now. A risk for bikes and cars.</span></figcaption></figure>
-          <figure><div class="frame"><img src="img/pothole-water.jpg" alt="A deep pothole filled with water" loading="lazy"><span class="bbox s3" style="left:2%;top:24%;width:96%;height:56%"><em>Pothole 0.98</em></span></div>
+          <figure><div class="frame"><img src="/img/pothole-water.jpg" alt="A deep pothole filled with water" loading="lazy"><span class="bbox s3" style="left:2%;top:24%;width:96%;height:56%"><em>Pothole 0.98</em></span></div>
             <figcaption><b><span class="sev sev-3"></span>Deep pothole</b><span>Fix now. Water hides how deep it is.</span></figcaption></figure>
         </div>
       </div>
@@ -109,7 +82,7 @@
     <section class="section office" aria-labelledby="fleet-title">
       <div class="wrap split">
         <figure>
-          <img class="tall" src="img/srd-cab.jpg" alt="Cab of an orange Stadtreinigung Dresden vehicle" loading="lazy">
+          <img class="tall" src="/img/srd-cab.jpg" alt="Cab of an orange Stadtreinigung Dresden vehicle" loading="lazy">
           <figcaption class="credit">Photo: ubahnverleih, CC BY 3.0.</figcaption>
         </figure>
         <div>
@@ -124,28 +97,4 @@
         </div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="scan-strip" aria-hidden="true">
-      <svg data-scan-strip viewBox="0 0 1440 108" preserveAspectRatio="xMidYMid slice"></svg>
-    </div>
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <span>Computer science students from TU Dresden.</span>
-      <nav aria-label="Footer">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html">About us</a>
-        <a href="credits.html">Image credits</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="js/map-data.js"></script>
-  <script src="js/site.js"></script>
-</body>
-</html>
+</BaseLayout>

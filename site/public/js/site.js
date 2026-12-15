@@ -7,11 +7,11 @@
   const SEV_NAME = { 1: "Watch", 2: "Plan repair", 3: "Fix now" };
   // Photo shown for each damage kind in the map demo.
   const KIND_PHOTO = {
-    "Pothole": "img/pothole-lingner.jpg",
-    "Crack network": "img/stage-2-network.jpg",
-    "Long crack": "img/crack-long.jpg",
-    "Edge break": "img/crack-edge.jpg",
-    "Sunken patch": "img/pothole-leonhard.jpg",
+    "Pothole": "/img/pothole-lingner.jpg",
+    "Crack network": "/img/stage-2-network.jpg",
+    "Long crack": "/img/crack-long.jpg",
+    "Edge break": "/img/crack-edge.jpg",
+    "Sunken patch": "/img/pothole-leonhard.jpg",
   };
   const KIND_TEXT = {
     "Pothole": "Cut the edges and patch before frost deepens it.",
@@ -87,12 +87,13 @@
     const replay = document.querySelector("[data-replay]");
     const preview = document.querySelector("[data-preview]");
     const samplePhotos = {
-      "Böhmische Straße": "img/pothole-water.jpg",
-      "Kamenzer Straße": "img/stage-3-pothole.jpg",
-      "Katharinenstraße": "img/pothole-leonhard.jpg",
+      "Katharinenstraße": "/img/pothole-water.jpg",
+      "Sebnitzer Straße": "/img/stage-3-pothole.jpg",
+      "Martin-Luther-Straße": "/img/pothole-leonhard.jpg",
     };
     const ranked = data.damages.map((d, i) => ({ ...d, i })).sort((a, b) => b.sev - a.sev);
-    document.querySelector("[data-count]").textContent = ranked.length + " findings";
+    const count = document.querySelector("[data-count]");
+    if (count) count.textContent = ranked.length + " findings";
     let raf;
     let selected;
 
@@ -100,9 +101,9 @@
       placeTruck(map, at);
       map.marks.forEach((mark, i) => {
         mark.classList.toggle("on", data.damages[i].at <= at);
-        mark.classList.toggle("focus", at === 1 && selected.i === i);
+        mark.classList.toggle("focus", at === 1 && selected && selected.i === i);
       });
-      km.textContent = (data.routeKm * at).toFixed(1);
+      if (km) km.textContent = (data.routeKm * at).toFixed(1);
     }
 
     function inspect(d) {
@@ -110,10 +111,14 @@
       selected = d;
       rows.forEach((button, i) => button.setAttribute("aria-pressed", String(ranked[i] === d)));
       const photo = d.kind === "Pothole" && samplePhotos[d.street];
-      preview.src = photo || KIND_PHOTO[d.kind];
-      preview.alt = "Example of " + d.kind.toLowerCase();
-      document.querySelector("[data-defect]").textContent = d.kind + " · " + SEV_NAME[d.sev];
-      document.querySelector("[data-action]").textContent = KIND_TEXT[d.kind];
+      if (preview) {
+        preview.src = photo || KIND_PHOTO[d.kind];
+        preview.alt = "Example of " + d.kind.toLowerCase();
+      }
+      const defect = document.querySelector("[data-defect]");
+      if (defect) defect.textContent = d.kind + " · " + SEV_NAME[d.sev];
+      const action = document.querySelector("[data-action]");
+      if (action) action.textContent = KIND_TEXT[d.kind];
       map.marks[d.i].parentNode.append(map.marks[d.i]);
       render(1);
     }
@@ -275,10 +280,12 @@
     const bar = root.querySelector(".effort-bar i");
     const dot = root.querySelector("[data-curve-dot]");
     const toggle = root.querySelector("[data-overlay]");
-    toggle.addEventListener("click", () => {
-      const hidden = root.classList.toggle("raw");
-      toggle.setAttribute("aria-pressed", String(!hidden));
-    });
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        const hidden = root.classList.toggle("raw");
+        toggle.setAttribute("aria-pressed", String(!hidden));
+      });
+    }
     const EFFORT = ["8%", "22%", "52%", "100%"];
     const DOT_X = [150, 390, 640, 860];
 
@@ -290,7 +297,7 @@
       });
       marks.forEach((m, i) => m.classList.toggle("on", i === n));
       texts.forEach((t, i) => (t.hidden = i !== n));
-      bar.style.setProperty("--w", EFFORT[n]);
+      if (bar) bar.style.setProperty("--w", EFFORT[n]);
       const path = root.querySelector(".curve .line");
       const x = DOT_X[n];
       // Find the curve's y at this x by walking the path.

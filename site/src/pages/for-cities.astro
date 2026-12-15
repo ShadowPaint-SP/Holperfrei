@@ -1,39 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Holperfrei for cities</title>
-  <meta name="description" content="Weekly road damage maps for city road departments, priced per kilometre of road.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="icon" href="img/favicon.ico" sizes="any">
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="manifest" href="img/site.webmanifest">
-  <meta name="theme-color" content="#202426">
-</head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Holperfrei home">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html" aria-current="page">For cities</a>
-        <a href="about.html">About us</a>
-      </nav>
-      <a class="btn btn-truck btn-small" href="for-cities.html#pilot">Start a pilot</a>
-    </div>
-  </header>
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
 
-  <main>
-
-    <section class="page-head street">
+<BaseLayout
+  title="Holperfrei for cities"
+  description="Weekly road damage maps for city road departments, priced per kilometre of road."
+>
+<section class="page-head street">
       <div class="wrap">
         <h1>Plan street repairs every week.</h1>
         <p class="lead">For road departments that keep hundreds of kilometres safe with few staff. No survey vehicle, no staff driving around, no hardware to buy.</p>
@@ -109,30 +82,7 @@
           <li><h3>Three months on the trucks</h3><p>A few trucks carry camera boxes. You get the weekly map and fix list.</p></li>
           <li><h3>You decide</h3><p>Switch to a subscription, or stop. You keep the data either way.</p></li>
         </ol>
-        <div class="actions"><a class="btn btn-truck" href="about.html#contact">Talk to us about a pilot</a></div>
+        <div class="actions"><a class="btn btn-truck" href="/about#contact">Talk to us about a pilot</a></div>
       </div>
     </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="scan-strip" aria-hidden="true">
-      <svg data-scan-strip viewBox="0 0 1440 108" preserveAspectRatio="xMidYMid slice"></svg>
-    </div>
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
-      </a>
-      <span>Computer science students from TU Dresden.</span>
-      <nav aria-label="Footer">
-        <a href="how-it-works.html">How it works</a>
-        <a href="for-cities.html">For cities</a>
-        <a href="about.html">About us</a>
-        <a href="credits.html">Image credits</a>
-      </nav>
-    </div>
-  </footer>
-
-  <script src="js/site.js"></script>
-</body>
-</html>
+</BaseLayout>

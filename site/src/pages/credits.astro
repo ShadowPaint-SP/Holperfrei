@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CREDITS } from "../data/credits";
+---
+
+<BaseLayout
+  title="Holperfrei image credits"
+  description="Sources and licences for the photos and map data on this site."
+>
+  <section class="section office">
+    <div class="wrap">
+      <h1 style="font-size:clamp(44px,6vw,80px);margin-bottom:24px">Image credits</h1>
+      <p class="lead" style="margin-bottom:40px">
+        All photos come from Wikimedia Commons. The detection boxes on them are illustrations, not real model output.
+        Map data © OpenStreetMap contributors, ODbL. Damage on the map is sample data.
+      </p>
+      <ul class="credits-list">
+        {CREDITS.map((c) => (
+          <li>
+            <img src={`/img/${c.file}`} alt="" loading="lazy" />
+            <span>
+              <a href={c.url}>{c.title}</a> by {c.author}, {c.license}. Cropped and resized.
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

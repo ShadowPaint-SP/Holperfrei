@@ -1,0 +1,35 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
+const current = normalize(currentPath);
+
+const navLinks = [
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/for-cities", label: "For cities" },
+  { href: "/about", label: "About us" },
+];
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Holperfrei home">
+      <img src="/img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei" />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={current === link.href ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <a class="btn btn-truck btn-small" href="/for-cities#pilot">Start a pilot</a>
+  </div>
+</header>

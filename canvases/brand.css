@@ -1,17 +1,17 @@
 @font-face {
     font-family: "D-DIN";
-    src: url("../site/fonts/d-din.ttf") format("truetype");
+    src: url("../site/public/fonts/d-din.ttf") format("truetype");
 }
 
 @font-face {
     font-family: "D-DIN";
-    src: url("../site/fonts/d-din-bold.ttf") format("truetype");
+    src: url("../site/public/fonts/d-din-bold.ttf") format("truetype");
     font-weight: 700;
 }
 
 @font-face {
     font-family: "D-DIN Condensed";
-    src: url("../site/fonts/d-din-condensed-bold.ttf") format("truetype");
+    src: url("../site/public/fonts/d-din-condensed-bold.ttf") format("truetype");
     font-weight: 700;
 }
 
