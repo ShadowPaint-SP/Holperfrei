@@ -139,12 +139,13 @@
     });
     inspect(ranked[0]);
 
-    replay.addEventListener("click", () => {
+    function drive() {
       cancelAnimationFrame(raf);
       if (reduceMotion) {
         list.scrollTop = 0;
         return inspect(ranked[0]);
       }
+      render(0);
       const start = performance.now();
       function tick(now) {
         const at = Math.min(1, Math.max(0, now - start) / 10000);
@@ -152,7 +153,10 @@
         if (at < 1) raf = requestAnimationFrame(tick);
       }
       raf = requestAnimationFrame(tick);
-    });
+    }
+
+    replay.addEventListener("click", drive);
+    if (svg.hasAttribute("data-autoplay") && !reduceMotion) drive();
   }
 
   // How-it-works: the same map, fully driven, with a filterable ranked list.

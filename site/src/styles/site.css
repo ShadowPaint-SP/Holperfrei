@@ -413,7 +413,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ledger h3 { border-top: 2px solid; padding-top: 20px; }
 .ledger ul { padding: 0; margin-bottom: 0; list-style: none; }
 .ledger li { padding: 12px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
-.economics { margin-bottom: clamp(68px,8vw,120px); }
+.economics, .faq { margin-bottom: clamp(68px,8vw,120px); }
+.faq { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details:first-child { border-top: 2px solid var(--ink); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  cursor: pointer; padding-block: 20px; font: 700 22px/1.2 var(--label);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 10px; height: 10px; margin-right: 6px;
+  border: solid currentColor; border-width: 0 2px 2px 0;
+  transform: rotate(45deg); transition: transform 180ms ease;
+}
+.faq summary:hover::after, .faq details[open] summary::after { color: var(--truck-deep); }
+.faq details[open] summary::after { transform: rotate(225deg); }
+.faq p { padding: 0 32px 22px 0; color: var(--ink-soft); }
 .sheet { padding: clamp(24px,4vw,60px); background: var(--paper-raised); border: 1px solid var(--rule); }
 .presets, .figures, .pilot-band ol { display: grid; grid-template-columns: repeat(3,1fr); }
 .presets button { border: 1px solid var(--rule); font-size: 19px; }
@@ -444,7 +460,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .years { gap: 10px; }
 }
 @media (max-width: 960px) {
-  .dispatch, .spread { grid-template-columns: 1fr; gap: 36px; }
+  .dispatch, .spread, .faq { grid-template-columns: 1fr; gap: 36px; }
   .dispatch { max-width: 760px; }
   .hero-copy h1 { font-size: min(13vw,100px); }
   .hero-copy p { max-width: 55ch; }

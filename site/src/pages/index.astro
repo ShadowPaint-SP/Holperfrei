@@ -23,12 +23,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <div class="dispatch-board">
           <div class="atlas">
-            <svg class="route-map" data-hero-map role="img" aria-label="Four-kilometre sample collection route through Äußere Neustadt in Dresden"></svg>
+            <svg class="route-map" data-hero-map data-autoplay role="img" aria-label="3.4-kilometre sample collection route through Äußere Neustadt in Dresden"></svg>
             <div class="map-tools">
               <span>Sample data · Äußere Neustadt</span>
               <button data-replay><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 2 6"/></svg>Replay route</button>
             </div>
-            <span class="distance"><span data-km>3.4</span> / 3.4 km driven</span>
+            <span class="distance"><span data-km>0.0</span> / 3.4 km driven</span>
             <a class="attribution" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
           </div>
           <aside class="fix-list">
@@ -154,6 +154,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <p>Saving 1% of Dresden’s €11.2 million annual road and bridge maintenance budget would cover the €108,000 yearly subscription.</p>
           <a class="btn btn-line" href="/for-cities#calc-title">Calculate costs and compare tiers</a>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Cameras and privacy</h2>
+      <div>
+        <details>
+          <summary>Where are the images processed?</summary>
+          <p>A computer on the truck checks the camera images for cracks and potholes as the driver follows the usual route.</p>
+        </details>
+        <details>
+          <summary>What happens if I walk or drive past a camera?</summary>
+          <p>The software automatically blurs faces and number plates on the truck before it uploads an image.</p>
+        </details>
+        <details>
+          <summary>Does the truck upload the whole drive?</summary>
+          <p>No. It only uploads individual images where the software has spotted signs of road damage.</p>
+        </details>
+        <details>
+          <summary>What can city crews see?</summary>
+          <p>Crews get a weekly map and a repair list ranked by urgency. Each entry shows a photo, the location and when the truck spotted the damage.</p>
+        </details>
       </div>
     </section>
 
