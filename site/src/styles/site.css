@@ -224,7 +224,7 @@ figcaption.credit, .credit { font: 400 13px/1.4 var(--label); color: var(--ink-s
 
 /* Price calculator, laid out like a tender line item */
 .calc { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(20px, 3vw, 36px); }
-.calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1.6fr); gap: 20px; align-items: end; }
 .calc label, .calc legend { display: block; font: 700 18px/1.2 var(--label); margin-bottom: 8px; padding: 0; }
 .calc input[type="number"] {
   width: 100%; font: 700 34px/1 var(--display); padding: 10px 12px; border: 2px solid var(--ink); border-radius: 3px; background: #fff; color: var(--ink);
@@ -288,6 +288,7 @@ table.vs td.us { font-weight: 700; }
   .site-header .btn { display: none; }
   .gallery, .facts, .facts.three, .timeline { grid-template-columns: 1fr; }
   .calc-row { grid-template-columns: 1fr; }
+  .tiers span { font-size: clamp(14px, 4vw, 18px); padding-inline: 1px; }
   .credits-list li { grid-template-columns: 80px 1fr; }
   .credits-list img { width: 80px; height: 60px; }
 }

@@ -1,4 +1,5 @@
 ---
+import PlanPicker from "../components/PlanPicker.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -9,7 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <section class="page-head street">
       <div class="wrap">
         <h1>Plan street repairs every week.</h1>
-        <p class="lead">For road departments that keep hundreds of kilometres safe with few staff. No survey vehicle, no staff driving around, no hardware to buy.</p>
+        <p class="lead">For road departments that look after local streets with a small team. No survey vehicle, no staff driving around, no hardware to buy.</p>
       </div>
     </section>
 
@@ -28,20 +29,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="wrap price" style="align-items:start">
         <div>
           <h2 id="calc-title" style="margin-bottom:24px">Priced per kilometre of road</h2>
-          <p class="lead">One yearly subscription. Cameras, installation and the fleet partner are included.</p>
+          <p class="lead">One yearly subscription. Cameras and fleet partner fees are included.</p>
           <p class="small">A one-time setup fee of about €2,500 covers installation, map import and staff training.</p>
+          <a href="/pricing">Estimate your road length by population</a>
         </div>
         <form class="calc" data-calc>
           <div class="calc-row">
-            <div><label for="km">Your road network in km</label><input id="km" name="km" type="number" min="0" step="10" value="1440" inputmode="numeric"></div>
-            <fieldset>
-              <legend>Plan</legend>
-              <div class="tiers">
-                <label><input type="radio" name="tier" value="50"><span>Essentials<small>€50/km</small></span></label>
-                <label><input type="radio" name="tier" value="75" checked><span>Pro<small>€75/km</small></span></label>
-                <label><input type="radio" name="tier" value="100"><span>Enterprise<small>€100/km</small></span></label>
-              </div>
-            </fieldset>
+            <div><label for="km">Your road network in km</label><input id="km" name="km" type="number" min="0" step="any" value="1440" inputmode="decimal"></div>
+            <PlanPicker />
           </div>
           <div class="calc-out" aria-live="polite">
             <div class="total"><span>Per year</span><b data-out="year"></b></div>
