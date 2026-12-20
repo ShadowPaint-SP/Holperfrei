@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlanPicker from "../components/PlanPicker.astro";
+
+// Rounded local-road medians and quartiles from docs/road-networks.
+const examples = [
+  [250, 3, 1.9, 5],
+  [500, 5.4, 3.5, 9.6],
+  [1000, 10, 6.9, 15.6],
+  [2000, 16.2, 12.1, 23.3],
+  [3000, 25.2, 17.2, 37.9],
+  [5000, 37.2, 30.1, 48.2],
+  [10000, 58.5, 45.8, 78.5],
+  [20000, 96.4, 79.3, 124.5],
+  [50000, 165.9, 138.2, 243.9],
+] as const;
+const number = (n: number) => n.toLocaleString("en-GB");
+---
+
+<BaseLayout title="Pricing and road length estimates | Holperfrei"
+  description="Estimate annual road monitoring costs for your municipality, starting at €50 per kilometre. Use your population or enter your road length.">
+  <section class="street">
+    <div class="wrap price intro">
+      <div>
+        <h1>What would it cost to check your roads?</h1>
+        <p class="lead">Weekly road checks start at €50 per kilometre a year. A village with 500 residents and 5.4 km of local roads would pay €270 a year on Essentials, plus setup.</p>
+        <p>Choose the closest population to estimate your network, or enter the kilometres you want us to cover.</p>
+        <a href="#examples">Compare towns by size</a>
+      </div>
+      <form class="calc office" data-calc aria-label="Estimate your costs">
+        <div class="inputs">
+          <div>
+            <label for="population">Residents</label>
+            <select id="population" data-population>
+              <option value="">Custom length</option>
+              {examples.map(([people, km]) => (
+                <option value={km} selected={people === 2000}>About {number(people)}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="km">Local roads (km)</label>
+            <input id="km" name="km" type="number" min="0" step="any" inputmode="decimal" value="16.2" />
+          </div>
+        </div>
+        <PlanPicker />
+        <div class="calc-out" aria-live="polite">
+          <div class="total"><span>Annual subscription</span><b data-out="year">€1,215</b></div>
+          <div><span>One-time setup</span><b>€2,500</b></div>
+          <div><span>Estimated first year</span><b data-out="first">€3,715</b></div>
+        </div>
+        <p class="small includes">The annual rate of <strong data-out="rate">€75</strong> per km includes cameras and fleet fees. Setup covers installation, map import and staff training. All prices are estimates.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap section" id="examples">
+    <div class="section-head">
+      <h2>How many kilometres does your town look after?</h2>
+      <p class="lead">For towns near 500 residents, the middle half have 3.5 to 9.6 km of local roads. A municipality spread across several villages can have much more road to cover.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <caption>Annual subscription by plan, based on the median road length. Setup is separate.</caption>
+        <thead>
+          <tr><th scope="col">Residents</th><th scope="col">Median km</th><th scope="col">Middle 50% (km)</th><th scope="col">Essentials</th><th scope="col">Pro</th><th scope="col">Enterprise</th></tr>
+        </thead>
+        <tbody>
+          {examples.map(([people, km, low, high]) => (
+            <tr>
+              <th scope="row">{number(people)}</th><td>{km}</td><td>{low}–{high}</td>
+              {[50, 75, 100].map(rate => <td>€{number(Math.round(km * rate))}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small source">We measured local streets and minor connecting roads in 6,194 German municipalities across ten states. Each row uses towns within 10% of the population shown. These mapped roads may differ from the roads you maintain. We confirm coverage with you before quoting.</p>
+    <p class="small source">Roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via Geofabrik (2026). Population and boundaries © <a href="https://www.bkg.bund.de">BKG</a> (2026), <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, <a href="https://sgx.geodatenzentrum.de/web_public/gdz/datenquellen/datenquellen_vg_nuts.pdf">Datenquellen</a>. Holperfrei calculated road lengths within 2025 municipal boundaries.</p>
+    <div class="facts three">
+      <div><h3>Essentials</h3><p>€50/km a year for a damage map and monthly report.</p></div>
+      <div><h3>Pro</h3><p>€75/km a year for a live map, ranked repair list, work orders and inspection log.</p></div>
+      <div><h3>Enterprise</h3><p>€100/km a year for Pro plus budget forecasts, GIS and API access, and bike paths.</p></div>
+    </div>
+    <div class="actions"><a class="btn btn-truck" href="/about#contact">Discuss your road network</a></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { padding-block: clamp(40px, 6vw, 88px); align-items: center; }
+  h1 { font-size: clamp(48px, 6.2vw, 88px); margin-bottom: 24px; }
+  .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+  .inputs > div, .calc { min-width: 0; }
+  .inputs select, .inputs input { height: 56px; width: 100%; }
+  select { border: 2px solid var(--ink); border-radius: 3px; background: white; color: var(--ink); font: 700 20px var(--label); padding-inline: 8px; }
+  .calc :focus-visible { outline-color: var(--truck); }
+  .calc .small { color: var(--ink-soft); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding-bottom: 16px; }
+  th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th:first-child { text-align: left; }
+  thead { background: var(--ink); color: var(--marking); }
+  tbody tr:nth-child(odd) { background: var(--paper-raised); }
+  .source { max-width: 90ch; margin-top: 16px; }
+  .facts { margin-top: 56px; }
+  @media (max-width: 540px) {
+    .inputs { grid-template-columns: 1fr; }
+    .calc-out div.total b { font-size: 32px; }
+    th, td { padding: 10px 8px; font-size: 16px; }
+    th:first-child { position: sticky; left: 0; background: var(--paper); }
+    thead th:first-child { background: var(--ink); }
+  }
+</style>

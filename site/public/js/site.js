@@ -324,7 +324,7 @@
     show(0);
   }
 
-  // Price calculator for the "For cities" page.
+  // Both calculators use the same annual rates and road length units.
   function initCalc() {
     const form = document.querySelector("[data-calc]");
     if (!form) return;
@@ -335,11 +335,26 @@
       const rate = Number(form.tier.value);
       const year = km * rate;
       out("year").textContent = fmt(year);
+      if (out("first")) {
+        out("first").textContent = km > 0 ? fmt(year + 2500) : "–";
+        out("rate").textContent = fmt(rate);
+        if (!km) out("year").textContent = "–";
+        return;
+      }
       out("week").textContent = fmt(year / 52);
       out("survey").textContent = fmt(km * surveyRate);
       out("checks").textContent = (km > 0 ? "52 a year" : "–");
     }
-    form.addEventListener("input", update);
+    const population = form.querySelector("[data-population]");
+    population?.addEventListener("change", () => {
+      if (population.value) form.km.value = population.value;
+      else form.km.focus();
+      update();
+    });
+    form.addEventListener("input", (event) => {
+      if (population && event.target === form.km) population.value = "";
+      update();
+    });
     form.addEventListener("submit", (e) => e.preventDefault());
     update();
   }
