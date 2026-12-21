@@ -45,6 +45,9 @@
       if (i === n) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
     });
     count.textContent = `${n + 1} / ${slides.length}`;
+    try {
+      window.posthog?.capture("pitch_slide_viewed", { slide_number: n + 1, slide_title: slides[n].dataset.title, slide_count: slides.length });
+    } catch (e) { /* analytics must never break the deck */ }
     if (location.hash !== `#${n + 1}`) history.replaceState(null, "", `#${n + 1}`);
     renderNotes();
     // The map slide: start the truck's drive each time the slide comes up.

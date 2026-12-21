@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import PostHog from "../components/posthog.astro";
 
 interface Props {
   title: string;
@@ -30,6 +31,7 @@ const { title, description, includeMapData = false } = Astro.props;
     <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link rel="manifest" href="/img/site.webmanifest" />
     <meta name="theme-color" content="#202426" />
+    <PostHog />
   </head>
   <body>
     <Header currentPath={Astro.url.pathname} />
