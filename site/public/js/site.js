@@ -4,6 +4,15 @@
 
   const SVG = "http://www.w3.org/2000/svg";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // PostHog is loaded by the snippet in <head>; calls made before it finishes loading are queued.
+  const track = (event, props) => {
+    try { window.posthog?.capture(event, props); } catch (e) { /* analytics must never break the page */ }
+  };
+  // Dedicated structured-log helper for PostHog Logs. Only calls made through it are exported.
+  // posthog.logger exists once the SDK has loaded, so calls made earlier are skipped.
+  const log = (level, message, attrs) => {
+    try { window.posthog?.logger?.[level]?.(message, attrs); } catch (e) { /* logging must never break the page */ }
+  };
   const SEV_NAME = { 1: "Watch", 2: "Plan repair", 3: "Fix now" };
   // Photo shown for each damage kind in the map demo.
   const KIND_PHOTO = {
@@ -132,7 +141,10 @@
       kind.textContent = d.kind;
       button.append(sevDot(d.sev), street, kind);
       button.setAttribute("aria-label", [d.street, d.kind, SEV_NAME[d.sev]].join(", "));
-      button.addEventListener("click", () => inspect(d));
+      button.addEventListener("click", () => {
+        track("damage_inspected", { damage_kind: d.kind, severity: SEV_NAME[d.sev], source: "hero_map" });
+        inspect(d);
+      });
       row.append(button);
       list.append(row);
       return button;
@@ -155,7 +167,11 @@
       raf = requestAnimationFrame(tick);
     }
 
-    replay.addEventListener("click", drive);
+    replay.addEventListener("click", (e) => {
+      // Only count real clicks: the pitch deck triggers this button from code.
+      if (e.isTrusted) track("route_replayed", { page_path: location.pathname });
+      drive();
+    });
     if (svg.hasAttribute("data-autoplay") && !reduceMotion) drive();
   }
 
@@ -209,6 +225,7 @@
         what.textContent = d.kind;
         btn.append(sevDot(d.sev), where, what);
         btn.addEventListener("click", () => {
+          if (selected !== d.i) track("damage_inspected", { damage_kind: d.kind, severity: SEV_NAME[d.sev], source: "demo_map" });
           selected = selected === d.i ? null : d.i;
           render();
         });
@@ -226,6 +243,7 @@
 
     filters.forEach((b) => b.addEventListener("click", () => {
       minSev = Number(b.dataset.filter);
+      track("damage_severity_filter_changed", { min_severity: SEV_NAME[minSev] });
       filters.forEach((f) => f.setAttribute("aria-pressed", String(f === b)));
       if (selected !== null && data.damages[selected].sev < minSev) selected = null;
       render();
@@ -269,7 +287,10 @@
       document.querySelector("[data-weekly]").textContent = fmt(km * 75 / 52);
       document.querySelector("[data-survey]").textContent = fmt(km * surveyRate);
     }
-    sizes.forEach(b => b.addEventListener("click", () => select(b)));
+    sizes.forEach(b => b.addEventListener("click", () => {
+      track("size_preset_selected", { road_km: Number(b.dataset.size) });
+      select(b);
+    }));
     select(document.querySelector("[data-size][aria-pressed=true]"));
   }
 
@@ -287,6 +308,7 @@
     if (toggle) {
       toggle.addEventListener("click", () => {
         const hidden = root.classList.toggle("raw");
+        track("ai_overlay_toggled", { overlay_visible: !hidden });
         toggle.setAttribute("aria-pressed", String(!hidden));
       });
     }
@@ -315,7 +337,10 @@
       dot.setAttribute("cy", p.y);
     }
 
-    buttons.forEach((b, i) => b.addEventListener("click", () => show(i)));
+    buttons.forEach((b, i) => b.addEventListener("click", () => {
+      track("crack_stage_selected", { stage_index: i, stage_name: b.textContent.trim() });
+      show(i);
+    }));
     root.addEventListener("keydown", (e) => {
       const cur = [...buttons].findIndex((b) => b.getAttribute("aria-pressed") === "true");
       if (e.key === "ArrowRight" && cur < 3) { show(cur + 1); buttons[cur + 1].focus(); }
@@ -356,6 +381,21 @@
       update();
     });
     form.addEventListener("submit", (e) => e.preventDefault());
+    // "change" fires once the visitor commits a value, not on every keystroke.
+    form.addEventListener("change", () => {
+      const km = Math.max(0, Number(form.km.value) || 0);
+      if (!km) {
+        log("warn", "pricing calculator committed without a road length", { page_path: location.pathname });
+        return;
+      }
+      log("info", "pricing calculator used", { road_km: km, rate_eur_per_km: Number(form.tier.value), page_path: location.pathname });
+      track("pricing_calculator_used", {
+        road_km: km,
+        rate_eur_per_km: Number(form.tier.value),
+        annual_cost_eur: Math.round(km * Number(form.tier.value)),
+        page_path: location.pathname,
+      });
+    });
     update();
   }
 
@@ -400,6 +440,26 @@
     svg.appendChild(frag);
   }
 
+  // Conversion and outbound links, tracked on one delegated listener.
+  function initLinkTracking() {
+    document.addEventListener("click", (event) => {
+      const a = event.target.closest && event.target.closest("a[href]");
+      if (!a) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) {
+        track("outbound_link_clicked", { link_url: url.href, link_host: url.host, page_path: location.pathname });
+      } else if (a.classList.contains("btn-truck") || url.hash === "#pilot" || url.hash === "#contact") {
+        log("info", "pilot call to action clicked", { destination: url.pathname + url.hash, page_path: location.pathname });
+        track("pilot_cta_clicked", {
+          cta_text: a.textContent.trim(),
+          destination: url.pathname + url.hash,
+          page_path: location.pathname,
+        });
+      }
+    });
+  }
+
+  initLinkTracking();
   initNav();
   initHero();
   initMapDemo();
