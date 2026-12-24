@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -16,7 +17,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <section class="section office" aria-labelledby="why-dd">
       <div class="wrap split">
         <figure>
-          <img class="tall" src="/img/dresden-srd.jpg" alt="A city cleaning worker in front of the Frauenkirche in Dresden" loading="lazy">
+          <img class="tall" src={url("/img/dresden-srd.jpg")} alt="A city cleaning worker in front of the Frauenkirche in Dresden" loading="lazy">
           <figcaption class="credit">Photo: Slick, CC0.</figcaption>
         </figure>
         <div>

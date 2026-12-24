@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import "../styles/site.css";
 import "../styles/pitch.css";
 import PostHog from "../components/posthog.astro";
@@ -17,10 +18,10 @@ import PostHog from "../components/posthog.astro";
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="/img/favicon.ico" sizes="any" />
-    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-    <link rel="manifest" href="/img/site.webmanifest" />
+    <link rel="icon" href={url("/img/favicon.ico")} sizes="any" />
+    <link rel="icon" href={url("/img/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url("/img/apple-touch-icon.png")} />
+    <link rel="manifest" href={url("/img/site.webmanifest")} />
     <meta name="theme-color" content="#202426" />
     <PostHog />
   </head>
@@ -30,11 +31,11 @@ import PostHog from "../components/posthog.astro";
     <section class="slide street cover hook" data-title="Hook" aria-label="Hook">
       <div class="hook-photos">
         <figure>
-          <img src="/img/hook-coffee-bus.png" alt="A coffee cup held up on a Dresden bus" style="object-position:center 70%">
+          <img src={url("/img/hook-coffee-bus.png")} alt="A coffee cup held up on a Dresden bus" style="object-position:center 70%">
           <span class="bbox s2" style="left:30%;top:23%;width:33%;height:72%" aria-hidden="true"><em>Coffee 0.99 · At risk</em></span>
         </figure>
         <figure>
-          <img src="/img/pothole-lingner.jpg" alt="A pothole on Lingnerallee in Dresden">
+          <img src={url("/img/pothole-lingner.jpg")} alt="A pothole on Lingnerallee in Dresden">
         </figure>
       </div>
       <div class="cover-copy">
@@ -46,12 +47,12 @@ import PostHog from "../components/posthog.astro";
     <!-- 1. Cover -->
     <section class="slide street cover" data-title="Cover" aria-label="Cover">
       <figure class="cover-photo">
-        <img src="/img/stage-3-pothole.jpg" alt="A pothole on Reichenbachstraße in Dresden">
+        <img src={url("/img/stage-3-pothole.jpg")} alt="A pothole on Reichenbachstraße in Dresden">
         <span class="bbox s3" style="left:12%;top:41%;width:73%;height:32%" aria-hidden="true"><em>Pothole 0.96 · Fix now</em></span>
       </figure>
       <div class="cover-copy">
         <p class="brand-line">
-          <img src="/img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei">
+          <img src={url("/img/holperfrei.svg")} width="4553" height="1020" alt="Holperfrei">
         </p>
         <h1>We find potholes before you do.</h1>
         <p class="kicker">Computer science students, TU Dresden · November 2026</p>
@@ -85,10 +86,10 @@ import PostHog from "../components/posthog.astro";
       <div class="stages-slide" data-stages>
         <div class="stage-left">
           <figure class="stage-photo">
-            <img src="/img/stage-1-crack.jpg" alt="A star-shaped hairline crack in asphalt" class="on">
-            <img src="/img/stage-2-network.jpg" alt="A network of cracks spreading across a road lane">
-            <img src="/img/stage-3-pothole.jpg" alt="A pothole on Reichenbachstraße in Dresden">
-            <img src="/img/stage-4-broken.jpg" alt="A street full of potholes and patches">
+            <img src={url("/img/stage-1-crack.jpg")} alt="A star-shaped hairline crack in asphalt" class="on">
+            <img src={url("/img/stage-2-network.jpg")} alt="A network of cracks spreading across a road lane">
+            <img src={url("/img/stage-3-pothole.jpg")} alt="A pothole on Reichenbachstraße in Dresden">
+            <img src={url("/img/stage-4-broken.jpg")} alt="A street full of potholes and patches">
             <div class="boxes on"><span class="bbox s1" style="left:25%;top:21%;width:44%;height:56%"><em>Crack 0.91</em></span></div>
             <div class="boxes"><span class="bbox s2" style="left:65%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
             <div class="boxes"><span class="bbox s3" style="left:26%;top:41%;width:46%;height:32%"><em>Pothole 0.96</em></span></div>
@@ -160,7 +161,7 @@ import PostHog from "../components/posthog.astro";
         </div>
         <figure class="truck-photo">
           <div class="frame">
-            <img src="/img/truck.jpg" alt="An orange garbage truck at the kerb">
+            <img src={url("/img/truck.jpg")} alt="An orange garbage truck at the kerb">
             <span class="bbox s-cam cam-pulse" style="left:62.5%;top:80.5%;width:5.5%;height:5%" aria-hidden="true"><em>Side camera</em></span>
             <span class="bbox s-cam cam-pulse" style="left:78%;top:78.5%;width:6.5%;height:5.5%" aria-hidden="true"><em>Front camera</em></span>
           </div>
@@ -202,7 +203,7 @@ import PostHog from "../components/posthog.astro";
           <h2>A ranked fix list, every Monday.</h2>
           <article class="entry" aria-label="Sample entry from the fix list">
             <div class="entry-photo">
-              <img src="/img/pothole-lingner.jpg" alt="A pothole on Lingnerallee in Dresden">
+              <img src={url("/img/pothole-lingner.jpg")} alt="A pothole on Lingnerallee in Dresden">
               <span class="bbox s3" style="left:28%;top:32%;width:32%;height:30%" aria-hidden="true"><em>Pothole 0.95</em></span>
             </div>
             <dl>
@@ -233,13 +234,13 @@ import PostHog from "../components/posthog.astro";
         </ul>
       </div>
       <div class="finds">
-        <figure><div class="frame"><img src="/img/crack-long.jpg" alt="Long cracks in asphalt"><span class="bbox s1" style="left:30%;top:12%;width:45%;height:80%"><em>Long crack 0.90</em></span></div>
+        <figure><div class="frame"><img src={url("/img/crack-long.jpg")} alt="Long cracks in asphalt"><span class="bbox s1" style="left:30%;top:12%;width:45%;height:80%"><em>Long crack 0.90</em></span></div>
           <figcaption><b><span class="sev sev-1"></span>Long crack</b>Seal on the next crew run.</figcaption></figure>
-        <figure><div class="frame"><img src="/img/stage-2-network.jpg" alt="A network of cracks across a lane"><span class="bbox s2" style="left:65%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
+        <figure><div class="frame"><img src={url("/img/stage-2-network.jpg")} alt="A network of cracks across a lane"><span class="bbox s2" style="left:65%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
           <figcaption><b><span class="sev sev-2"></span>Crack network</b>Patch it before frost.</figcaption></figure>
-        <figure><div class="frame"><img src="/img/crack-edge.jpg" alt="Asphalt breaking at the road edge"><span class="bbox s2" style="left:3%;top:22%;width:94%;height:50%"><em>Edge break 0.86</em></span></div>
+        <figure><div class="frame"><img src={url("/img/crack-edge.jpg")} alt="Asphalt breaking at the road edge"><span class="bbox s2" style="left:3%;top:22%;width:94%;height:50%"><em>Edge break 0.86</em></span></div>
           <figcaption><b><span class="sev sev-2"></span>Edge break</b>The edge is crumbling.</figcaption></figure>
-        <figure><div class="frame"><img src="/img/pothole-water.jpg" alt="A deep pothole filled with water"><span class="bbox s3" style="left:2%;top:24%;width:96%;height:56%"><em>Pothole 0.98</em></span></div>
+        <figure><div class="frame"><img src={url("/img/pothole-water.jpg")} alt="A deep pothole filled with water"><span class="bbox s3" style="left:2%;top:24%;width:96%;height:56%"><em>Pothole 0.98</em></span></div>
           <figcaption><b><span class="sev sev-3"></span>Deep pothole</b>Water hides how deep it is.</figcaption></figure>
       </div>
       <p class="small">Boxes are illustrations of how the model reports damage. Photos: Wikimedia Commons, see credits.</p>
@@ -402,7 +403,7 @@ import PostHog from "../components/posthog.astro";
         <div class="close-sign">
           <p>So whether you drive or take the bus, your next coffee stays in the cup.</p>
           <p class="brand-line">
-            <img src="/img/holperfrei-ink.svg" width="4553" height="1020" alt="Holperfrei">
+            <img src={url("/img/holperfrei-ink.svg")} width="4553" height="1020" alt="Holperfrei">
           </p>
           <p class="sign-off">We find potholes before you do.</p>
         </div>
@@ -419,8 +420,8 @@ import PostHog from "../components/posthog.astro";
     </nav>
     <div class="notes-panel" data-notes-panel hidden></div>
   </main>
-    <script is:inline src="/js/map-data.js"></script>
-    <script is:inline src="/js/site.js"></script>
-    <script is:inline src="/js/pitch.js"></script>
+    <script is:inline src={url("/js/map-data.js")}></script>
+    <script is:inline src={url("/js/site.js")}></script>
+    <script is:inline src={url("/js/pitch.js")}></script>
   </body>
 </html>

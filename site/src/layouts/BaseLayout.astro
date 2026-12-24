@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -26,10 +27,10 @@ const { title, description, includeMapData = false } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="icon" href="/img/favicon.ico" sizes="any" />
-    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-    <link rel="manifest" href="/img/site.webmanifest" />
+    <link rel="icon" href={url("/img/favicon.ico")} sizes="any" />
+    <link rel="icon" href={url("/img/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url("/img/apple-touch-icon.png")} />
+    <link rel="manifest" href={url("/img/site.webmanifest")} />
     <meta name="theme-color" content="#202426" />
     <PostHog />
   </head>
@@ -39,7 +40,7 @@ const { title, description, includeMapData = false } = Astro.props;
       <slot />
     </main>
     <Footer />
-    {includeMapData && <script is:inline src="/js/map-data.js"></script>}
-    <script is:inline src="/js/site.js"></script>
+    {includeMapData && <script is:inline src={url("/js/map-data.js")}></script>}
+    <script is:inline src={url("/js/site.js")}></script>
   </body>
 </html>

@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CREDITS } from "../data/credits";
 ---
@@ -17,7 +18,7 @@ import { CREDITS } from "../data/credits";
       <ul class="credits-list">
         {CREDITS.map((c) => (
           <li>
-            <img src={`/img/${c.file}`} alt="" loading="lazy" />
+            <img src={url(`/img/${c.file}`)} alt="" loading="lazy" />
             <span>
               <a href={c.url}>{c.title}</a> by {c.author}, {c.license}. Cropped and resized.
             </span>
