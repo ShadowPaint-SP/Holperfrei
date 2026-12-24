@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import PlanPicker from "../components/PlanPicker.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
@@ -31,7 +32,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <h2 id="calc-title" style="margin-bottom:24px">Priced per kilometre of road</h2>
           <p class="lead">One yearly subscription. Cameras and fleet partner fees are included.</p>
           <p class="small">A one-time setup fee of about €2,500 covers installation, map import and staff training.</p>
-          <a href="/pricing">Estimate your road length by population</a>
+          <a href={url("/pricing")}>Estimate your road length by population</a>
         </div>
         <form class="calc" data-calc>
           <div class="calc-row">
@@ -77,7 +78,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <li><h3>Three months on the trucks</h3><p>A few trucks carry camera boxes. You get the weekly map and fix list.</p></li>
           <li><h3>You decide</h3><p>Switch to a subscription, or stop. You keep the data either way.</p></li>
         </ol>
-        <div class="actions"><a class="btn btn-truck" href="/about#contact">Talk to us about a pilot</a></div>
+        <div class="actions"><a class="btn btn-truck" href={url("/about#contact")}>Talk to us about a pilot</a></div>
       </div>
     </section>
 </BaseLayout>

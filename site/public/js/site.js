@@ -3,6 +3,8 @@
   "use strict";
 
   const SVG = "http://www.w3.org/2000/svg";
+  // Site root, derived from this script's own URL (<root>/js/site.js) so image paths work under a sub-path.
+  const ROOT = new URL("..", document.currentScript.src).pathname;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // PostHog is loaded by the snippet in <head>; calls made before it finishes loading are queued.
   const track = (event, props) => {
@@ -16,11 +18,11 @@
   const SEV_NAME = { 1: "Watch", 2: "Plan repair", 3: "Fix now" };
   // Photo shown for each damage kind in the map demo.
   const KIND_PHOTO = {
-    "Pothole": "/img/pothole-lingner.jpg",
-    "Crack network": "/img/stage-2-network.jpg",
-    "Long crack": "/img/crack-long.jpg",
-    "Edge break": "/img/crack-edge.jpg",
-    "Sunken patch": "/img/pothole-leonhard.jpg",
+    "Pothole": ROOT + "img/pothole-lingner.jpg",
+    "Crack network": ROOT + "img/stage-2-network.jpg",
+    "Long crack": ROOT + "img/crack-long.jpg",
+    "Edge break": ROOT + "img/crack-edge.jpg",
+    "Sunken patch": ROOT + "img/pothole-leonhard.jpg",
   };
   const KIND_TEXT = {
     "Pothole": "Cut the edges and patch before frost deepens it.",
@@ -96,9 +98,9 @@
     const replay = document.querySelector("[data-replay]");
     const preview = document.querySelector("[data-preview]");
     const samplePhotos = {
-      "Katharinenstraße": "/img/pothole-water.jpg",
-      "Sebnitzer Straße": "/img/stage-3-pothole.jpg",
-      "Martin-Luther-Straße": "/img/pothole-leonhard.jpg",
+      "Katharinenstraße": ROOT + "img/pothole-water.jpg",
+      "Sebnitzer Straße": ROOT + "img/stage-3-pothole.jpg",
+      "Martin-Luther-Straße": ROOT + "img/pothole-leonhard.jpg",
     };
     const ranked = data.damages.map((d, i) => ({ ...d, i })).sort((a, b) => b.sev - a.sev);
     const count = document.querySelector("[data-count]");
@@ -459,6 +461,14 @@
     });
   }
 
+  // Which FAQ questions visitors open.
+  function initFaqTracking() {
+    document.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => {
+      if (d.open) track("faq_opened", { question: d.querySelector("summary")?.textContent.trim(), page_path: location.pathname });
+    }));
+  }
+
+  initFaqTracking();
   initLinkTracking();
   initNav();
   initHero();

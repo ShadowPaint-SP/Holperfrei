@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PlanPicker from "../components/PlanPicker.astro";
 
@@ -82,7 +83,7 @@ const number = (n: number) => n.toLocaleString("en-GB");
       <div><h3>Pro</h3><p>€75/km a year for a live map, ranked repair list, work orders and inspection log.</p></div>
       <div><h3>Enterprise</h3><p>€100/km a year for Pro plus budget forecasts, GIS and API access, and bike paths.</p></div>
     </div>
-    <div class="actions"><a class="btn btn-truck" href="/about#contact">Discuss your road network</a></div>
+    <div class="actions"><a class="btn btn-truck" href={url("/about#contact")}>Discuss your road network</a></div>
   </section>
 </BaseLayout>
 

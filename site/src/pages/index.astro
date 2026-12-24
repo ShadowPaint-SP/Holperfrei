@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -12,8 +13,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <h1 id="hero-title">We find potholes<br> before you do.</h1>
           <p>Garbage trucks already cover residential streets on their regular rounds. Our on-board AI spots road damage and gives city crews a weekly repair list ranked by urgency.</p>
           <div class="actions">
-            <a class="btn btn-truck" href="/for-cities#pilot">Start a pilot</a>
-            <a class="btn btn-line" href="/how-it-works">See how it works</a>
+            <a class="btn btn-truck" href={url("/for-cities#pilot")}>Start a pilot</a>
+            <a class="btn btn-line" href={url("/how-it-works")}>See how it works</a>
           </div>
           <div class="proof">
             <div><b>Weekly</b>street reports</div>
@@ -74,10 +75,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <div class="stages">
           <div>
           <figure class="stage-photo">
-            <img src="/img/stage-1-crack.jpg" alt="A star-shaped hairline crack in asphalt" class="on">
-            <img src="/img/stage-2-network.jpg" alt="A network of cracks spreading across a road lane" loading="lazy">
-            <img src="/img/stage-3-pothole.jpg" alt="A pothole on Reichenbachstraße in Dresden" loading="lazy">
-            <img src="/img/stage-4-broken.jpg" alt="A street full of potholes and patches" loading="lazy">
+            <img src={url("/img/stage-1-crack.jpg")} alt="A star-shaped hairline crack in asphalt" class="on">
+            <img src={url("/img/stage-2-network.jpg")} alt="A network of cracks spreading across a road lane" loading="lazy">
+            <img src={url("/img/stage-3-pothole.jpg")} alt="A pothole on Reichenbachstraße in Dresden" loading="lazy">
+            <img src={url("/img/stage-4-broken.jpg")} alt="A street full of potholes and patches" loading="lazy">
             <div class="boxes on"><span class="bbox s1" style="left:25%;top:21%;width:44%;height:56%"><em>Crack 0.91</em></span></div>
             <div class="boxes"><span class="bbox s2" style="left:61%;top:32%;width:34%;height:59%"><em>Crack network 0.88</em></span></div>
             <div class="boxes"><span class="bbox s3" style="left:26%;top:41%;width:46%;height:32%"><em>Pothole 0.96</em></span></div>
@@ -120,7 +121,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
         <figure class="truck-photo">
           <div class="frame">
-            <img src="/img/truck.jpg" alt="Orange municipal garbage truck with proposed camera positions at the windscreen and bumper" loading="lazy">
+            <img src={url("/img/truck.jpg")} alt="Orange municipal garbage truck with proposed camera positions at the windscreen and bumper" loading="lazy">
             <span class="mount high">Windscreen</span><span class="mount low">Low mount</span>
           </div>
           <figcaption class="credit">The pilot will test both camera angles. Photo by JoachimKohler-HB, CC BY-SA 4.0.</figcaption>
@@ -152,7 +153,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <p class="small">Dresden’s €380,000 survey measured 1,830 km. Estimates above use the selected road length. Formal surveys and visual checks differ in scope. Allow about €2,500 for one-time setup.</p>
         <div class="balance">
           <p>Saving 1% of Dresden’s €11.2 million annual road and bridge maintenance budget would cover the €108,000 yearly subscription.</p>
-          <a class="btn btn-line" href="/pricing">Estimate road length and pricing</a>
+          <a class="btn btn-line" href={url("/pricing")}>Estimate road length and pricing</a>
         </div>
       </div>
     </section>
@@ -187,7 +188,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <li><h3>Three months live</h3>Review the map every Monday. We’re seeking grant funding so the city can try it without a tender.</li>
           <li><h3>Your decision</h3>Review accuracy and coverage. Subscribe or stop and keep all your data.</li>
         </ol>
-        <div class="actions"><a class="btn btn-truck" href="/for-cities#pilot">Plan a pilot with us</a><a href="/about#contact">Meet the TU Dresden team</a></div>
+        <div class="actions"><a class="btn btn-truck" href={url("/for-cities#pilot")}>Plan a pilot with us</a><a href={url("/about#contact")}>Meet the TU Dresden team</a></div>
       </div>
     </section>
 </BaseLayout>

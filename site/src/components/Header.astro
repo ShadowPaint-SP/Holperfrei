@@ -1,4 +1,5 @@
 ---
+import { url } from "../data/url";
 interface Props {
   currentPath: string;
 }
@@ -17,20 +18,20 @@ const navLinks = [
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Holperfrei home">
-      <img src="/img/holperfrei.svg" width="4553" height="1020" alt="Holperfrei" />
+    <a class="brand" href={url("/")} aria-label="Holperfrei home">
+      <img src={url("/img/holperfrei.svg")} width="4553" height="1020" alt="Holperfrei" />
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
       {navLinks.map((link) => (
         <a
-          href={link.href}
-          aria-current={current === link.href ? "page" : undefined}
+          href={url(link.href)}
+          aria-current={current === normalize(url(link.href)) ? "page" : undefined}
         >
           {link.label}
         </a>
       ))}
     </nav>
-    <a class="btn btn-truck btn-small" href="/for-cities#pilot">Start a pilot</a>
+    <a class="btn btn-truck btn-small" href={url("/for-cities#pilot")}>Start a pilot</a>
   </div>
 </header>

@@ -65,6 +65,9 @@
   function toggleNotes() {
     notesPanel.hidden = !notesPanel.hidden;
     notesBtn.setAttribute("aria-pressed", String(!notesPanel.hidden));
+    try {
+      window.posthog?.capture("pitch_notes_toggled", { visible: !notesPanel.hidden });
+    } catch (e) { /* analytics must never break the deck */ }
   }
 
   deck.querySelector("[data-prev]").addEventListener("click", () => go(current - 1));
