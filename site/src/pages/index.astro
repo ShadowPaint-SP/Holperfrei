@@ -47,6 +47,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
+    <section class="wrap film" id="video" aria-labelledby="video-title">
+      <div class="spread">
+        <h2 id="video-title">Holperfrei in under a minute.</h2>
+        <p>Watch how cameras on existing garbage trucks spot road damage on regular collection rounds and turn it into a Monday repair list.</p>
+      </div>
+      <figure class="film-frame">
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={url("/img/smoke-video-poster.jpg")}
+          data-smoke-video
+        >
+          <source src={url("/video/holperfrei-smoke-video.mp4")} type="video/mp4">
+          Your browser does not support embedded video. <a href={url("/video/holperfrei-smoke-video.mp4")}>Download the concept video (MP4)</a>.
+        </video>
+        <figcaption class="small">51-second concept video · Illustrative detections and sample data.</figcaption>
+      </figure>
+    </section>
+
     <section class="section wrap survey" aria-labelledby="survey-title">
       <div class="spread">
         <h2 id="survey-title">Dresden paid €380,000 for one picture of its roads.</h2>

@@ -5,6 +5,9 @@
   "private": true,
   "scripts": {
     "sync-brand": "node scripts/sync-brand.mjs",
+    "sync-video": "node scripts/sync-video.mjs",
+    "predev": "npm run sync-video",
+    "prebuild": "npm run sync-video",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

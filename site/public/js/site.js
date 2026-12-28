@@ -468,7 +468,23 @@
     }));
   }
 
+  // Concept video engagement on the landing page.
+  function initVideoTracking() {
+    const video = document.querySelector("[data-smoke-video]");
+    if (!video) return;
+    let started = false;
+    video.addEventListener("play", () => {
+      if (started) return;
+      started = true;
+      track("smoke_video_played", { page_path: location.pathname });
+    });
+    video.addEventListener("ended", () => {
+      track("smoke_video_completed", { page_path: location.pathname });
+    });
+  }
+
   initFaqTracking();
+  initVideoTracking();
   initLinkTracking();
   initNav();
   initHero();
