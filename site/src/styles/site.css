@@ -352,6 +352,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .inspection strong { display: block; margin: 12px 0 5px; font-size: 19px; }
 .inspection span { color: var(--ink-soft); }
 
+/* Concept video */
+.film { padding-top: clamp(64px, 8vw, 108px); padding-bottom: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--rule); }
+.film-frame { margin: 40px 0 0; }
+.film-frame video {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  background: var(--tarmac); border-radius: 6px;
+  border: 1px solid #20242624; box-shadow: 0 18px 48px #0000001f;
+}
+.film-frame figcaption { margin-top: 14px; max-width: none; }
+
 /* Six years, four quarters of thirteen weeks */
 .spread, .ledger { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6%; align-items: end; }
 .spread p, .fleet p { color: var(--ink-soft); font-size: 20px; }
@@ -502,6 +512,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .inspection span { font-size: 15px; }
   .spread, .ledger, .figures, .pilot-band ol { grid-template-columns: 1fr; gap: 26px; }
   .spread p, .fleet p { font-size: 18px; }
+  .film { padding-top: 48px; padding-bottom: 40px; }
+  .film-frame { margin-top: 24px; }
   .matrix { margin-top: 32px; }
   .matrix figcaption { flex-direction: column; align-items: start; }
   .years { grid-template-columns: 45px 1fr 1fr; grid-template-rows: auto; gap: 12px; }
