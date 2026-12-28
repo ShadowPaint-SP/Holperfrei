@@ -34,14 +34,16 @@ Alle 7 Seiten und alle 32 internen Links/Assets antworten mit **HTTP 200**:
 
 ## 3. Uploadfertige lokale Assets
 
-### Neu exportierte PDFs in `opal/assets/` (vorher nur als HTML/Web vorhanden)
+### Neu exportierte PDFs in `opal/assets/` (vorher nur als HTML/Markdown/Web vorhanden)
 
-Die Canvas-HTML-Dateien in `canvases/` nutzen relative Pfade zu Logos (`../brand/SVG/...`) und Schriften (`../site/public/fonts/...`) und funktionieren als Einzelupload in OPAL nicht. Alle 7 Canvases sowie das 13-seitige Web-Pitch-Deck liegen jetzt als eigenständige, druckfertige PDFs vor:
+Die Canvas-HTML-Dateien in `canvases/` nutzen relative Pfade zu Logos (`../brand/SVG/...`) und Schriften (`../site/public/fonts/...`) und funktionieren als Einzelupload in OPAL nicht. Alle 7 Canvases (inkl. aktualisiertem BMC v3), das 13-seitige Web-Pitch-Deck sowie das Finanzmodell und die Gemeindegrößen-Analyse liegen jetzt als eigenständige, druckfertige PDFs vor:
 
 | Datei | Inhalt | Format / Seiten | Größe |
 |---|---|---|---|
+| [`assets/BMC_28122026_v3.pdf`](assets/BMC_28122026_v3.pdf) | Business Model Canvas **v3** (aktualisiert auf €75/km-Abo inkl. Kameras, Stand 28.12.2026) | A3 Querformat · 1 Seite | ~82 KB |
+| [`assets/Holperfrei_Cost_Revenue_Model.pdf`](assets/Holperfrei_Cost_Revenue_Model.pdf) | Cost & Revenue Model (5-Jahres-Plan, Setup A/B, Wettbewerb, Marktgröße) | A4 Hochformat · 7 Seiten | ~308 KB |
+| [`assets/Holperfrei_Road_Networks_Analysis.pdf`](assets/Holperfrei_Road_Networks_Analysis.pdf) | Gemeindegrößen- & Straßenlängen-Analyse (6.194 Gemeinden, OSM + BKG) | A4 Hochformat · 2 Seiten | ~128 KB |
 | [`assets/Holperfrei_Pitch_Deck.pdf`](assets/Holperfrei_Pitch_Deck.pdf) | Interaktives Pitch-Deck (aktueller Live-Stand) | 16:9 · 13 Seiten | ~6,0 MB |
-| [`assets/Holperfrei_BMC.pdf`](assets/Holperfrei_BMC.pdf) | Business Model Canvas | A3 Querformat · 1 Seite | ~54 KB |
 | [`assets/Holperfrei_3BMC.pdf`](assets/Holperfrei_3BMC.pdf) | Triple-Layered Business Model Canvas (Economic, Environmental, Social) | A3 Querformat · 3 Seiten | ~123 KB |
 | [`assets/Holperfrei_VPC.pdf`](assets/Holperfrei_VPC.pdf) | Value Proposition Canvas (Hauptkunde Kommunen) | A3 Querformat · 1 Seite | ~49 KB |
 | [`assets/Holperfrei_JTBD.pdf`](assets/Holperfrei_JTBD.pdf) | Jobs to Be Done Canvas | A3 Querformat · 1 Seite | ~69 KB |
