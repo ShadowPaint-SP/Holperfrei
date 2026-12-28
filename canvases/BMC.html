@@ -4,15 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Business Model Canvas: Holperfrei</title>
+    <title>Business Model Canvas: Holperfrei (v3)</title>
     <style>
         :root {
             color-scheme: light;
             --paper: #ecede8;
             --asphalt: #3a3d3f;
             --ink: #202426;
-            --muted: #5b6471;
-            --line: #dfe3eb;
+            --muted: #565b5e;
+            --line: #d4d7d0;
+            --accent: #c9600e;
         }
 
         * {
@@ -29,32 +30,32 @@
         .canvas {
             width: 100%;
             min-height: 900px;
-            padding: 32px 64px 20px;
+            padding: 28px 56px 20px;
             background: var(--paper);
         }
 
         .heading {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         h1 {
-            margin: 0 0 10px;
-            font-size: 46px;
-            letter-spacing: -1.7px;
-            line-height: 1.15;
+            margin: 0 0 8px;
+            font-size: 44px;
+            letter-spacing: -1.5px;
+            line-height: 1.12;
         }
 
         .subtitle {
             margin: 0;
             color: var(--muted);
-            font-size: 19px;
+            font-size: 18px;
         }
 
         .grid {
             display: grid;
             grid-template-columns: repeat(10, minmax(0, 1fr));
-            grid-template-rows: 244px 220px 190px;
+            grid-template-rows: minmax(252px, auto) minmax(228px, auto) minmax(196px, auto);
             gap: 12px;
         }
 
@@ -62,6 +63,8 @@
             border: 1px solid var(--line);
             background: #fff;
             min-width: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .partners {
@@ -111,50 +114,59 @@
 
         h2 {
             margin: 0;
-            padding: 12px 8px;
+            padding: 11px 8px;
             color: #fff;
             background: var(--asphalt);
             text-align: center;
             font-size: 14px;
             line-height: 1.15;
-            font-weight: 500;
+            font-weight: 700;
+            letter-spacing: .4px;
             text-transform: uppercase;
         }
 
         .body {
-            padding: 14px 15px;
+            padding: 13px 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
         .question {
-            margin: 0 0 12px;
-            font-size: 14px;
+            margin: 0 0 10px;
+            font-size: 13px;
             color: var(--muted);
         }
 
         ul {
             margin: 0;
-            padding-left: 18px;
+            padding-left: 17px;
         }
 
         li {
             padding-left: 1px;
-            margin: 0 0 11px;
-            font-size: 16px;
-            line-height: 1.38;
+            margin: 0 0 9px;
+            font-size: 15px;
+            line-height: 1.35;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
         }
 
         .activities li,
         .resources li,
         .relations li,
         .channels li {
-            font-size: 14px;
-            margin-bottom: 8px;
+            font-size: 13.8px;
+            margin-bottom: 7px;
         }
 
         .small-note {
-            margin-top: 18px;
-            font-size: 13px;
-            line-height: 1.4;
+            margin: auto 0 0;
+            padding-top: 12px;
+            font-size: 12.5px;
+            line-height: 1.38;
             color: var(--muted);
         }
 
@@ -163,26 +175,33 @@
             display: none;
         }
 
-        .revenues .small-note {
-            margin: 10px 0 0;
+        .revenues .small-note,
+        .costs .small-note {
+            padding-top: 10px;
             font-size: 12px;
         }
 
         .columns {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 26px;
+            gap: 22px;
         }
 
         .columns h3 {
-            margin: 0 0 8px;
-            font-size: 15px;
+            margin: 0 0 6px;
+            font-size: 14.5px;
+            color: var(--ink);
         }
 
         .columns p {
             margin: 0;
-            font-size: 15px;
-            line-height: 1.5;
+            font-size: 14px;
+            line-height: 1.44;
+        }
+
+        .accent {
+            color: var(--accent);
+            font-weight: 700;
         }
 
         .footer {
@@ -192,7 +211,7 @@
             font-size: 12px;
             line-height: 1.4;
             color: var(--muted);
-            margin-top: 16px;
+            margin-top: 14px;
         }
 
         .footer span:first-child {
@@ -235,7 +254,7 @@
             .resources li,
             .relations li,
             .channels li {
-                font-size: 16px;
+                font-size: 15px;
             }
 
             .footer {
@@ -260,8 +279,9 @@
         }
 
         @media print {
-            .canvas {
-                min-height: auto;
+            @page {
+                size: A3 landscape;
+                margin: 10mm;
             }
 
             * {
@@ -269,9 +289,32 @@
                 -webkit-print-color-adjust: exact;
             }
 
-            @page {
-                size: A3 landscape;
-                margin: 0;
+            .canvas {
+                min-height: 0;
+                padding: 24px 36px 16px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                grid-template-rows: minmax(252px, auto) minmax(228px, auto) minmax(196px, auto);
+            }
+
+            .partners { grid-column: 1/3; grid-row: 1/3; }
+            .activities { grid-column: 3/5; grid-row: 1; }
+            .resources { grid-column: 3/5; grid-row: 2; }
+            .value { grid-column: 5/7; grid-row: 1/3; }
+            .relations { grid-column: 7/9; grid-row: 1; }
+            .channels { grid-column: 7/9; grid-row: 2; }
+            .segments { grid-column: 9/11; grid-row: 1/3; }
+            .costs { grid-column: 1/6; grid-row: 3; }
+            .revenues { grid-column: 6/11; grid-row: 3; }
+
+            .columns {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer {
+                flex-direction: row;
             }
         }
     </style>
@@ -283,7 +326,7 @@
     <main class="canvas">
         <header class="heading">
             <h1><img class="wordmark" src="../brand/SVG/wordmark-colour.svg" alt="Holperfrei"> Business Model Canvas</h1>
-            <p class="subtitle">Camera kits for municipal vehicles, with licensed AI street monitoring</p>
+            <p class="subtitle">Weekly AI road-damage monitoring on existing garbage trucks, priced per kilometre of road</p>
         </header>
         <div class="grid">
             <section class="block partners" aria-labelledby="partners">
@@ -291,11 +334,12 @@
                 <div class="body">
                     <p class="question">Who helps us deliver?</p>
                     <ul>
-                        <li>Camera, sensor and computing hardware suppliers</li>
-                        <li>Municipal fleet departments for installation and operation</li>
-                        <li>Connectivity and hosting providers</li>
+                        <li>Municipal waste operators (e.g. Stadtreinigung Dresden) as camera carriers</li>
+                        <li>Fallback fleets: public buses, road sweepers &amp; delivery vans</li>
+                        <li>Edge-AI, camera &amp; LTE hardware suppliers</li>
+                        <li>Cloud hosting, GDPR legal advisors &amp; TU Dresden / dresden|exists</li>
                     </ul>
-                    <p class="small-note">Cities provide the vehicles. We supply the system and software.</p>
+                    <p class="small-note">Fleet partners receive <b>€300/truck/yr</b>, a free dashcam &amp; bin-overflow alerts at zero extra effort. We install and maintain everything.</p>
                 </div>
             </section>
             <section class="block activities" aria-labelledby="activities">
@@ -303,10 +347,11 @@
                 <div class="body">
                     <p class="question">What do we do?</p>
                     <ul>
-                        <li>Develop and test camera kits</li>
-                        <li>Train and validate detection AI</li>
-                        <li>Build dashboards and reports</li>
-                        <li>Detect Potholes and other flaws in the streets</li>
+                        <li>Build, install &amp; maintain 3-camera edge-AI kits</li>
+                        <li>Train &amp; validate crack and pothole detection AI</li>
+                        <li>Run on-device GDPR face &amp; plate blurring</li>
+                        <li>Deliver weekly ranked damage maps &amp; GIS feeds</li>
+                        <li>Execute district pilots &amp; municipal onboarding</li>
                     </ul>
                 </div>
             </section>
@@ -315,10 +360,10 @@
                 <div class="body">
                     <p class="question">What do we need?</p>
                     <ul>
-                        <li>Cameras and location sensors</li>
-                        <li>AI model and labelled images</li>
-                        <li>Dashboard and data processing</li>
-                        <li>Engineering team and pilot access</li>
+                        <li>Detection AI model &amp; labelled German road dataset</li>
+                        <li>Compact 3-camera edge-AI kits (~€950/truck)</li>
+                        <li>Weekly mapping dashboard, API &amp; history log</li>
+                        <li>7-person founding team &amp; grants (EXIST, mFUND)</li>
                     </ul>
                 </div>
             </section>
@@ -327,13 +372,13 @@
                 <div class="body">
                     <p class="question">What value do we deliver?</p>
                     <ul>
-                        <li>Scan roads during existing municipal vehicle routes</li>
-                        <li>Detect potholes and other visible surface defects</li>
-                        <li>Report geolocated findings with images and severity estimates</li>
-                        <li>Track changes across repeat scans</li>
-                        <li>efficient and early detection to prevent future costs</li>
+                        <li>Weekly street monitoring during regular garbage-truck rounds — no extra staff or vehicles</li>
+                        <li>Early crack detection cuts maintenance costs by 10–30% before frost creates potholes</li>
+                        <li>Monday fix list ranked by urgency with photo evidence &amp; change tracking</li>
+                        <li>Timestamped proof of inspection for <em>Verkehrssicherungspflicht</em></li>
+                        <li>Privacy-first edge AI &amp; <span class="accent">25% cheaper</span> than market leader (€75 vs ~€100/km/yr)</li>
                     </ul>
-                    <p class="small-note">Authorities review findings and decide what action to take.</p>
+                    <p class="small-note">Zero hardware CapEx for cities; plugs into existing GIS tools and Dresden’s open-source road software.</p>
                 </div>
             </section>
             <section class="block relations" aria-labelledby="relations">
@@ -341,10 +386,10 @@
                 <div class="body">
                     <p class="question">How do we support customers?</p>
                     <ul>
-                        <li>Pilot projects with road departments</li>
-                        <li>Setup guidance and training</li>
-                        <li>Dedicated technical support</li>
-                        <li>Updates and annual renewals</li>
+                        <li>Low-risk 3-month district pilot vs. manual checks</li>
+                        <li>Turnkey installation, map import &amp; staff training</li>
+                        <li>Dedicated support, hardware upkeep &amp; AI updates</li>
+                        <li>Annual renewals backed by repair-saving reports</li>
                     </ul>
                 </div>
             </section>
@@ -353,11 +398,10 @@
                 <div class="body">
                     <p class="question">How do we reach customers?</p>
                     <ul>
-                        <li>Direct municipal sales</li>
-                        <li>Local pilots and demonstrations</li>
-                        <li>Municipal networks and events</li>
-                        <li>Cold aquisition</li>
-                        <li>Trade fairs</li>
+                        <li>Direct municipal sales &amp; public tenders</li>
+                        <li>Local demo drives showing the city’s own potholes</li>
+                        <li>Reference cities (Dresden → Saxony → Germany)</li>
+                        <li>Smart City events, trade fairs &amp; website calculator</li>
                     </ul>
                 </div>
             </section>
@@ -366,12 +410,12 @@
                 <div class="body">
                     <p class="question">Who pays for the system?</p>
                     <ul>
-                        <li>Cities and municipalities</li>
-                        <li>Municipal road and infrastructure departments</li>
-                        <li>Other public road authorities as a later expansion</li>
+                        <li>Cities &amp; municipal road departments (beachhead: Dresden &amp; Saxony)</li>
+                        <li>Smaller towns (2,000–50,000 residents), Landkreise &amp; shared Verbandsgemeinden</li>
+                        <li>State road authorities (<em>Landesstraßen</em>)</li>
+                        <li>Data buyers (from year 3): insurers, map/nav apps &amp; construction firms</li>
                     </ul>
-                    <p class="small-note">Deployment on existing garbage trucks, road sweepers and other suitable municipal vehicles.</p>
-                    <p class="small-note">The public authority is the customer; municipal fleets carry the equipment.</p>
+                    <p class="small-note">The municipality is the paying customer; fleet operators are paid partners carrying the cameras.</p>
                 </div>
             </section>
             <section class="block costs" aria-labelledby="costs">
@@ -381,13 +425,14 @@
                     <div class="columns">
                         <div>
                             <h3>Fixed costs</h3>
-                            <p>Hardware and AI development, field validation, software maintenance.</p>
+                            <p>Team salaries (7 → 12 from 2030), AI R&amp;D &amp; image labelling, sales &amp; trade fairs, GDPR/legal compliance &amp; admin.</p>
                         </div>
                         <div>
-                            <h3>Variable costs</h3>
-                            <p>Camera kits, delivery, warranty, connectivity, processing, storage and customer support.</p>
+                            <h3>Variable costs (~€27/km/yr · Setup A)</h3>
+                            <p>3-camera kit &amp; install (~€950/truck ÷ 3 yrs), €300/truck/yr partner fee, LTE data, cloud inference &amp; support (~65% gross margin).</p>
                         </div>
                     </div>
+                    <p class="small-note">One truck covers ~50 km of road. Year-1 bridge via EXIST grant (€125k) + mFUND; €750k seed planned in 2028.</p>
                 </div>
             </section>
             <section class="block revenues" aria-labelledby="revenues">
@@ -396,19 +441,19 @@
                     <p class="question">How do we make money?</p>
                     <div class="columns">
                         <div>
-                            <h3>One-time product sale</h3>
-                            <p>Camera and sensor kit for each equipped vehicle.</p>
+                            <h3>Annual subscription per km (cameras included)</h3>
+                            <p><b>Essentials</b> €50 · <span class="accent">Pro €75</span> · <b>Enterprise</b> €100/km/yr.<br>Examples (Pro): Village €1,215 · Town €4,388 · Dresden €108k/yr.</p>
                         </div>
                         <div>
-                            <h3>Annual software licence</h3>
-                            <p>Option A: per equipped vehicle.<br>Option B: one general licence per authority.</p>
+                            <h3>Setup, pilot &amp; later data licensing</h3>
+                            <p>~€2,500 one-time setup fee · paid district pilot (~€40k) · road-quality data licensing to insurers, maps &amp; builders from year 3.</p>
                         </div>
                     </div>
-                    <p class="small-note">Licence includes AI detection, dashboard, reports and updates. Pricing model to be decided.</p>
+                    <p class="small-note">&gt;90% recurring revenue from 2028; no hardware purchase for municipalities. Break-even planned in 2030 at ~60 customers.</p>
                 </div>
             </section>
         </div>
-        <footer class="footer"><span>Pilot validation: detection accuracy, route coverage and time saved for road teams.</span><span>Concept · 2 November 2026</span></footer>
+        <footer class="footer"><span>Pilot validation: detection accuracy vs. inspectors, weekly route coverage, inspection time saved and early-repair savings. Figures match Holperfrei Cost &amp; Revenue Model.</span><span>Version 3 · 28 December 2026</span></footer>
     </main>
 </body>
 
