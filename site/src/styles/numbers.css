@@ -1,0 +1,1218 @@
+/* Numbers presentation deck.
+   Extends site.css + pitch.css using the exact Holperfrei design language:
+   Asphalt (#3a3d3f) = street/scale/operations, Paper (#ecede8) = municipal ledger/model/audit,
+   Road Orange (#f67324 / #c9600e) = primary signal, active state, and closing band.
+   Every slide is a fixed 1600×900 canvas scaled by numbers.js. */
+
+[hidden] {
+  display: none !important;
+}
+
+.num-slide {
+  padding: 60px 80px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.num-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.num-head-copy {
+  max-width: 1200px;
+}
+
+.num-head .eyebrow {
+  margin-bottom: 10px;
+}
+
+.num-head h2 {
+  font-size: 68px;
+  line-height: 0.96;
+}
+
+/* Evidence & scenario badges */
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  flex: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 3px;
+  font: 700 14px/1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tag-verified {
+  background: #202426;
+  color: #f2f2ec;
+}
+.street .tag-verified {
+  background: #f2f2ec;
+  color: #202426;
+}
+
+.tag-model {
+  background: rgba(75, 93, 102, 0.16);
+  color: #2d4049;
+  border: 1px solid rgba(75, 93, 102, 0.45);
+}
+.street .tag-model {
+  background: rgba(142, 162, 171, 0.2);
+  color: #d6e4ea;
+  border: 1px solid rgba(142, 162, 171, 0.45);
+}
+
+.tag-scenario {
+  background: rgba(246, 115, 36, 0.18);
+  color: #9e4707;
+  border: 1px solid rgba(201, 96, 14, 0.55);
+}
+.street .tag-scenario {
+  background: rgba(246, 115, 36, 0.22);
+  color: #ffb07a;
+  border: 1px solid rgba(246, 115, 36, 0.65);
+}
+
+.tag-pilot {
+  background: rgba(243, 167, 18, 0.22);
+  color: #7c4d00;
+  border: 1px dashed #c9600e;
+}
+.street .tag-pilot {
+  background: rgba(243, 167, 18, 0.18);
+  color: #ffd06b;
+  border: 1px dashed #f67324;
+}
+
+.foot-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font: 400 17px/1.35 var(--label);
+  color: var(--ink-soft);
+}
+
+.street .foot-note {
+  border-top-color: var(--asphalt-line);
+  color: var(--marking-dim);
+}
+
+.foot-note strong {
+  color: inherit;
+}
+
+/* Tabular numbers everywhere */
+.num-table,
+.drivers-table,
+.cover-kpi-val {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Slide 1: Cover ---------- */
+.num-cover {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: stretch;
+  padding: 68px 84px 60px;
+}
+
+.num-cover-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.num-cover-left .brand-line img {
+  width: 240px;
+}
+
+.num-cover-left h1 {
+  font-size: 136px;
+  line-height: 0.94;
+  margin: 0;
+}
+
+.legend-strip {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--asphalt-line);
+  font: 400 16px/1.3 var(--label);
+  color: var(--marking-dim);
+}
+
+.num-cover-right {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-top: 5px solid var(--truck);
+  border-radius: 4px;
+  padding: 12px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cover-kpi {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--asphalt-line);
+}
+
+.cover-kpi:last-child {
+  border-bottom: 0;
+}
+
+.cover-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.cover-kpi-label {
+  font: 700 18px/1.1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marking-dim);
+}
+
+.cover-kpi-val {
+  font: 700 64px/1 var(--display);
+  color: var(--marking);
+}
+
+.cover-kpi-val em {
+  font-style: normal;
+  color: var(--truck);
+}
+
+/* ---------- Slide 2: Time to Market ---------- */
+.ttm-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.ttm-phase {
+  min-height: 270px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-top: 5px solid var(--ink);
+  border-radius: 4px;
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ttm-phase.active {
+  border-top-color: var(--truck);
+}
+
+.ttm-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 700 16px/1 var(--label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ttm-phase.active .ttm-time {
+  color: var(--truck-deep);
+}
+
+.ttm-phase h3 {
+  font-size: 38px;
+  line-height: 1.02;
+}
+
+.ttm-phase p {
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ttm-gate {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font: 700 19px/1.25 var(--label);
+  color: var(--ink);
+}
+
+.ttm-bottom {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+}
+
+.ttm-bar-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ttm-bar-card h3 {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.ttm-gantt {
+  margin: auto 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ttm-gates-list {
+  flex: 1;
+  align-content: space-between;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  font: 400 21px/1.2 var(--label);
+}
+
+.ttm-gates-list li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.ttm-gates-list b {
+  color: var(--truck-deep);
+  font: 700 26px/1 var(--display);
+}
+
+/* ---------- Switcher buttons ---------- */
+.lens-btns {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--asphalt-line);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(23, 26, 28, 0.35);
+}
+
+.lens-btns button {
+  padding: 11px 17px;
+  border: 0;
+  border-right: 1px solid var(--asphalt-line);
+  background: transparent;
+  color: var(--marking-dim);
+  font: 700 17px/1 var(--label);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lens-btns button:last-child {
+  border-right: 0;
+}
+
+.lens-btns button[aria-pressed="true"] {
+  background: var(--truck);
+  color: var(--ink);
+}
+
+/* ---------- Slide 3: Years 1-3 ---------- */
+.y13-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.y13-table-wrap {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-radius: 4px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.num-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 21px/1.3 var(--label);
+}
+
+.num-table th,
+.num-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--asphalt-line);
+  text-align: right;
+  vertical-align: middle;
+}
+
+.office .num-table th,
+.office .num-table td {
+  border-bottom-color: var(--rule);
+}
+
+.num-table th:first-child,
+.num-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.num-table thead th {
+  font: 700 22px/1.1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--marking);
+  padding-bottom: 10px;
+}
+
+.office .num-table thead th {
+  border-bottom-color: var(--ink);
+}
+
+.num-table tr.pilot-row td,
+.num-table tr.pilot-row th {
+  background: rgba(246, 115, 36, 0.14);
+  color: #ffd3a8;
+  font-weight: 700;
+}
+
+.num-table tr.total-row td,
+.num-table tr.total-row th {
+  border-top: 2px solid var(--marking);
+  border-bottom: 0;
+  font: 700 28px/1.15 var(--display);
+  color: var(--marking);
+  padding-top: 12px;
+}
+
+.office .num-table tr.total-row td,
+.office .num-table tr.total-row th {
+  border-top-color: var(--ink);
+  color: var(--ink);
+}
+
+.num-table tr.sub-row td,
+.num-table tr.sub-row th {
+  color: var(--marking-dim);
+  font-size: 19px;
+}
+
+.office .num-table tr.sub-row td,
+.office .num-table tr.sub-row th {
+  color: var(--ink-soft);
+}
+
+.y13-table-wrap .num-table {
+  flex: 1;
+}
+
+.y13-table-wrap .num-table tbody th {
+  font-size: 23px;
+}
+
+.y13-table-wrap .num-table tbody td {
+  font: 700 44px/1 var(--display);
+}
+
+.y13-table-wrap .num-table .total-row th {
+  font: 700 28px/1.15 var(--display);
+}
+
+.y13-table-wrap .num-table thead th {
+  font-size: 26px;
+}
+
+.y13-table-wrap .num-table .pilot-row th {
+  padding-left: 12px;
+}
+
+.lens-caption {
+  margin: 20px 0 0;
+  font: 400 19px/1.4 var(--label);
+  color: var(--marking-dim);
+}
+
+.y13-chart-card {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-radius: 4px;
+  padding: 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.y13-chart-card svg {
+  margin: auto 0;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mini-callouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mini-callout {
+  background: rgba(23, 26, 28, 0.45);
+  border-left: 3px solid var(--truck);
+  padding: 14px 16px;
+  font: 400 17px/1.3 var(--label);
+  color: var(--marking-dim);
+}
+
+.mini-callout b {
+  display: block;
+  font: 700 30px/1.05 var(--display);
+  color: var(--marking);
+  margin-bottom: 3px;
+}
+
+/* ---------- Slide 4: Runway ---------- */
+.runway-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: stretch;
+  flex: 1;
+}
+
+.card-paper {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-paper h3 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.neg {
+  color: #b4312d;
+  font-weight: 700;
+}
+
+.pos {
+  color: #21663b;
+  font-weight: 700;
+}
+
+.warn-strip {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: rgba(246, 115, 36, 0.12);
+  border-left: 4px solid var(--truck-deep);
+  font: 400 20px/1.35 var(--label);
+  color: var(--ink);
+}
+
+.runway-grid .num-table {
+  flex: 1;
+}
+
+.setup-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  font: 400 18px/1.3 var(--label);
+  color: var(--ink-soft);
+}
+
+.setup-pair div {
+  border-top: 4px solid var(--truck);
+  padding-top: 10px;
+}
+
+.setup-pair .setup-b {
+  border-top: 4px dashed #b4312d;
+}
+
+.setup-pair span,
+.setup-pair b {
+  display: block;
+}
+
+.setup-pair b {
+  font: 700 36px/1.1 var(--display);
+  color: var(--ink);
+}
+
+/* ---------- Slide 5: 20 km vs 100 km ---------- */
+.examples-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+}
+
+.ex-card {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-top: 5px solid var(--marking-dim);
+  border-radius: 4px;
+  padding: 26px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ex-card.sweet {
+  border-top-color: var(--truck);
+}
+
+.ex-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.ex-head h3 {
+  font-size: 64px;
+}
+
+.ex-pop {
+  font: 700 20px/1 var(--label);
+  color: var(--truck);
+}
+
+.tier-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tier-box {
+  background: rgba(23, 26, 28, 0.45);
+  border: 1px solid var(--asphalt-line);
+  border-radius: 3px;
+  padding: 14px 16px;
+}
+
+.tier-box.pro {
+  border-color: var(--truck);
+  background: rgba(246, 115, 36, 0.14);
+}
+
+.tier-box span {
+  display: block;
+  font: 700 15px/1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marking-dim);
+}
+
+.tier-box b {
+  display: block;
+  margin-top: 8px;
+  font: 700 40px/1 var(--display);
+  color: var(--marking);
+}
+
+.ex-metrics {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  font: 400 21px/1.3 var(--label);
+}
+
+.ex-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--asphalt-line);
+}
+
+.ex-metrics dt {
+  color: var(--marking-dim);
+}
+
+.ex-metrics dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.fleet-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fleet-pair div {
+  background: rgba(23, 26, 28, 0.45);
+  border-radius: 3px;
+  padding: 14px 16px;
+  font: 400 18px/1.3 var(--label);
+  color: var(--marking-dim);
+}
+
+.fleet-pair span,
+.fleet-pair b {
+  display: block;
+}
+
+.fleet-pair b {
+  font: 700 48px/1.1 var(--display);
+  color: var(--marking);
+}
+
+.fleet-pair .low b {
+  color: var(--sev-2);
+}
+
+.ex-verdict {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 5px solid var(--sev-2);
+  font: 700 32px/1.15 var(--display);
+  color: var(--marking);
+}
+
+.ex-card.sweet .ex-verdict {
+  border-left-color: var(--truck);
+}
+
+/* ---------- Slide 6: Municipality Audit ---------- */
+.muni-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+}
+
+.muni-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.muni-bar-row {
+  display: grid;
+  gap: 8px;
+}
+
+.muni-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 400 22px/1.15 var(--label);
+}
+
+.muni-bar-top strong {
+  font: 700 32px/1 var(--display);
+}
+
+.muni-track {
+  height: 24px;
+  background: #dbddd6;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.muni-track i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.muni-track i.accent {
+  background: var(--truck);
+}
+
+.muni-grid .num-table {
+  flex: 1;
+  font-size: 24px;
+}
+
+.muni-grid .num-table tbody td {
+  font-weight: 700;
+}
+
+/* ---------- Slide 7: Contradictions Ledger ---------- */
+.audit-table {
+  flex: 1;
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  font: 400 24px/1.3 var(--label);
+}
+
+.audit-table th,
+.audit-table td {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.audit-table thead th {
+  background: var(--ink);
+  color: var(--marking);
+  font: 700 21px/1.1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.audit-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.audit-topic {
+  font-weight: 700;
+  color: var(--ink);
+  width: 22%;
+}
+
+.audit-conflict {
+  color: var(--ink-soft);
+  width: 39%;
+}
+
+.audit-fix {
+  color: var(--ink);
+  width: 39%;
+}
+
+.audit-fix b {
+  color: var(--truck-deep);
+}
+
+/* ---------- Slide 8: International Waves ---------- */
+.waves-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  flex: 1;
+}
+
+.wave-card {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-top: 5px solid var(--marking-dim);
+  border-radius: 4px;
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.wave-card.w1 { border-top-color: var(--truck); }
+.wave-card.w2 { border-top-color: #f3a712; }
+.wave-card.w3 { border-top-color: #d6e4ea; }
+.wave-card.w4 { border-top-color: var(--marking); }
+
+.wave-yrs {
+  font: 700 20px/1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--truck);
+}
+
+.wave-card h3 {
+  font-size: 44px;
+  line-height: 1.02;
+  min-height: 2.04em;
+}
+
+.wave-card p {
+  margin: 0;
+  font: 700 25px/1.3 var(--label);
+  color: var(--marking);
+}
+
+.wave-tam {
+  padding: 40px 20px;
+  background: rgba(23, 26, 28, 0.45);
+  border-radius: 3px;
+}
+
+.wave-tam b {
+  display: block;
+  font: 700 56px/1 var(--display);
+  color: var(--marking);
+}
+
+.wave-tam span {
+  display: block;
+  margin-top: 8px;
+  font: 400 18px/1.3 var(--label);
+  color: var(--marking-dim);
+}
+
+.wave-foot {
+  padding-top: 18px;
+  border-top: 1px solid var(--asphalt-line);
+}
+
+/* ---------- Slide 9: 10-Year Drivers ---------- */
+.drivers-table {
+  width: 100%;
+  flex: 1;
+  border-collapse: collapse;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  font: 700 38px/1.1 var(--display);
+}
+
+.drivers-table th,
+.drivers-table td {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.drivers-table thead th {
+  background: var(--ink);
+  color: var(--marking);
+  font: 700 24px/1.1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.drivers-table thead th.col-base {
+  background: var(--truck-deep);
+}
+
+.drivers-table td.col-base {
+  background: rgba(246, 115, 36, 0.12);
+  font-weight: 700;
+}
+
+.drivers-table tbody th {
+  font: 700 23px/1.2 var(--label);
+  width: 31%;
+}
+
+.formula-bar {
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 20px 26px;
+  text-align: center;
+}
+
+.formula-bar code {
+  font: 700 26px/1.2 var(--label);
+  color: #ffb07a;
+}
+
+/* ---------- Slide 10: 10-Year Trajectory ---------- */
+.chart-10y-box {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-radius: 4px;
+  padding: 18px 24px 12px;
+}
+
+.chart-10y-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scenario-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.sc-card {
+  background: var(--asphalt-raised);
+  border: 1px solid var(--asphalt-line);
+  border-top: 4px solid var(--marking-dim);
+  border-radius: 4px;
+  padding: 20px 24px;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.sc-card.sc-base { border-top-color: var(--truck); }
+.sc-card.sc-upside { border-top-color: #e8d75a; }
+.sc-card.dim { opacity: 0.35; }
+
+.sc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 700 17px/1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marking-dim);
+}
+
+.sc-card.sc-base .sc-card-top { color: var(--truck); }
+.sc-card.sc-upside .sc-card-top { color: #e8d75a; }
+
+.sc-card-val {
+  margin: 12px 0 8px;
+  font: 700 64px/1 var(--display);
+  color: var(--marking);
+}
+
+.sc-card-meta {
+  font: 400 20px/1.35 var(--label);
+  color: var(--marking-dim);
+  margin: 0;
+}
+
+/* ---------- Slide 11: Full 10-Year Table ---------- */
+.ledger-10y {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  font: 400 22px/1.25 var(--label);
+}
+
+.ledger-10y th,
+.ledger-10y td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ledger-10y th:first-child,
+.ledger-10y td:first-child {
+  padding-left: 24px;
+}
+
+.ledger-10y th:nth-child(1),
+.ledger-10y td:nth-child(1),
+.ledger-10y th:nth-child(2),
+.ledger-10y td:nth-child(2) {
+  text-align: left;
+}
+
+.ledger-10y thead th {
+  background: var(--ink);
+  color: var(--marking);
+  font: 700 20px/1.1 var(--display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ledger-10y tbody tr.y-pilot {
+  background: rgba(246, 115, 36, 0.13);
+}
+
+.ledger-10y tbody tr.y-be {
+  background: rgba(33, 102, 59, 0.09);
+}
+
+.ledger-10y tbody tr.y-ext {
+  background: #f2f2ec;
+}
+
+.ledger-10y tbody tr.y-ten {
+  background: rgba(246, 115, 36, 0.16);
+  font-weight: 700;
+}
+
+.pill-pilot {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--truck);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* ---------- Slide 12: Closing ---------- */
+.num-close {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 64px;
+  align-items: center;
+  padding: 64px 84px;
+}
+
+.num-close h2 {
+  font-size: 88px;
+  line-height: 0.96;
+  margin-bottom: 40px;
+}
+
+.risk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  counter-reset: gate;
+}
+
+.risk-list li {
+  counter-increment: gate;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding-top: 18px;
+  border-top: 2px solid rgba(32, 36, 38, 0.25);
+  font-size: 23px;
+  line-height: 1.38;
+}
+
+.risk-list li::before {
+  content: counter(gate);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--marking);
+  display: grid;
+  place-items: center;
+  font: 700 22px/1 var(--display);
+}
+
+.risk-list b {
+  display: block;
+  font: 700 34px/1.1 var(--display);
+  margin-bottom: 2px;
+}
+
+.close-anchors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 20px;
+  margin-top: 8px;
+}
+
+.close-anchor {
+  border-top: 3px solid var(--ink);
+  padding-top: 10px;
+}
+
+.close-anchor span {
+  display: block;
+  font: 700 17px/1 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+.close-anchor b {
+  display: block;
+  margin-top: 4px;
+  font: 700 38px/1.05 var(--display);
+}
+
+.num-close .sign-off {
+  font-size: 52px !important;
+}
+
+/* Longer notes than the pitch deck: scroll instead of covering the slide. */
+.notes-panel {
+  width: min(980px, calc(100% - 32px));
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+/* ---------- Print / PDF export ---------- */
+@media print {
+  @page {
+    size: 1600px 900px;
+    margin: 0;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  html,
+  .deck-body {
+    margin: 0;
+    padding: 0;
+    width: 1600px;
+    background: #fff;
+    overflow: visible;
+    height: auto;
+  }
+  .deck {
+    position: static;
+    inset: auto;
+    width: 1600px;
+  }
+  .slide {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 0;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .deck-ui,
+  .notes-panel {
+    display: none !important;
+  }
+}
