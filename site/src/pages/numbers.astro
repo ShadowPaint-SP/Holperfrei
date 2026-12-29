@@ -1,0 +1,1043 @@
+---
+import { url } from "../data/url";
+import "../styles/site.css";
+import "../styles/pitch.css";
+import "../styles/numbers.css";
+import PostHog from "../components/posthog.astro";
+import {
+  SCENARIOS,
+  YEARS_1_TO_3_LENSES,
+  RUNWAY_Y1_TO_Y4,
+  KM_EXAMPLES,
+  formatEurCompact,
+  formatEurExact,
+  formatKm,
+} from "../data/numbersModel";
+
+const baseRows = SCENARIOS.base.rows;
+const scenarioList = [SCENARIOS.conservative, SCENARIOS.base, SCENARIOS.upside];
+const consRows = SCENARIOS.conservative.rows;
+const upRows = SCENARIOS.upside.rows;
+
+const baseY10 = baseRows[9];
+const consY10 = consRows[9];
+const upY10 = upRows[9];
+
+// Slide 4: Cash runway SVG coordinates (viewBox 560 x 300)
+const rwW = 560;
+const rwLeft = 64;
+const rwRight = 524;
+const rwTop = 34;
+const rwBottom = 248;
+const rwMax = 360_000;
+const rwMin = -80_000;
+const rwX = (i: number) => rwLeft + (i / (RUNWAY_Y1_TO_Y4.length - 1)) * (rwRight - rwLeft);
+const rwY = (val: number) => rwTop + ((rwMax - val) / (rwMax - rwMin)) * (rwBottom - rwTop);
+const rwZeroY = rwY(0);
+const rwPathA = RUNWAY_Y1_TO_Y4.map((r, i) => `${i === 0 ? "M" : "L"}${rwX(i).toFixed(1)} ${rwY(r.cashA).toFixed(1)}`).join(" ");
+const rwPathB = RUNWAY_Y1_TO_Y4.map((r, i) => `${i === 0 ? "M" : "L"}${rwX(i).toFixed(1)} ${rwY(r.cashB).toFixed(1)}`).join(" ");
+
+// Slide 10: 10-year trajectory SVG coordinates (viewBox 1380 x 350)
+const cW = 1380;
+const cLeft = 82;
+const cRight = 1265;
+const cTop = 36;
+const cBottom = 290;
+const cMax = 32_000_000;
+const cX = (i: number) => cLeft + (i / 9) * (cRight - cLeft);
+const cY = (val: number) => cTop + ((cMax - val) / cMax) * (cBottom - cTop);
+
+const poly = (rows: typeof baseRows) =>
+  rows.map((r, i) => `${cX(i).toFixed(1)},${cY(r.totalRevenue).toFixed(1)}`).join(" ");
+
+const fanPolygon = [
+  ...upRows.map((r, i) => `${cX(i).toFixed(1)},${cY(r.totalRevenue).toFixed(1)}`),
+  ...[...consRows].reverse().map((r, revI) => {
+    const i = 9 - revI;
+    return `${cX(i).toFixed(1)},${cY(r.totalRevenue).toFixed(1)}`;
+  }),
+].join(" ");
+
+const yGridTicks = [0, 5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000, 30_000_000];
+
+// Helper for Slide 3 lens SVG bars (viewBox 500 x 300)
+const lensList = [YEARS_1_TO_3_LENSES.base, YEARS_1_TO_3_LENSES.muni, YEARS_1_TO_3_LENSES.recognised];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Holperfrei Numbers · Financial Model & 10-Year Scale</title>
+    <meta
+      name="description"
+      content="Holperfrei numbers deck: time to market, Years 1–3 traction, 20 km & 100 km unit economics, municipality data audit, and 10-year international scaling."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href={url("/img/favicon.ico")} sizes="any" />
+    <link rel="icon" href={url("/img/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url("/img/apple-touch-icon.png")} />
+    <link rel="manifest" href={url("/img/site.webmanifest")} />
+    <meta name="theme-color" content="#202426" />
+    <PostHog />
+  </head>
+  <body class="deck-body">
+    <main class="deck" data-deck>
+      <!-- 1. Cover -->
+      <section class="slide street num-cover" data-title="Overview" aria-label="Overview">
+        <div class="num-cover-left">
+          <p class="brand-line">
+            <img src={url("/img/holperfrei.svg")} width="4553" height="1020" alt="Holperfrei" />
+          </p>
+          <h1>The numbers behind Holperfrei.</h1>
+          <div>
+            <p class="kicker">TU Dresden · December 2026</p>
+            <div class="legend-strip" aria-label="Evidence labels used in this deck">
+              <span class="tag tag-verified">Verified</span>
+              <span class="tag tag-model">Model</span>
+              <span class="tag tag-scenario">Scenario</span>
+              <span class="tag tag-pilot">Pilot</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="num-cover-right" aria-label="Headline figures">
+          <div class="cover-kpi">
+            <div class="cover-kpi-top">
+              <span class="cover-kpi-label">First paying city</span>
+              <span class="tag tag-model">Model</span>
+            </div>
+            <div class="cover-kpi-val">15 months <em>Q1 2028</em></div>
+          </div>
+          <div class="cover-kpi">
+            <div class="cover-kpi-top">
+              <span class="cover-kpi-label">Sold km, Year 2 → 3</span>
+              <span class="tag tag-pilot">300 pilot km separate</span>
+            </div>
+            <div class="cover-kpi-val">2,750 → <em>10,100 km</em></div>
+          </div>
+          <div class="cover-kpi">
+            <div class="cover-kpi-top">
+              <span class="cover-kpi-label">Pro price and margin</span>
+              <span class="tag tag-model">Model</span>
+            </div>
+            <div class="cover-kpi-val">€75/km/yr <em>65% GM</em></div>
+          </div>
+          <div class="cover-kpi">
+            <div class="cover-kpi-top">
+              <span class="cover-kpi-label">Year 10, Base</span>
+              <span class="tag tag-scenario">Scenario</span>
+            </div>
+            <div class="cover-kpi-val">175,000 km <em>€15.3m</em></div>
+          </div>
+        </aside>
+        <aside class="notes">
+          Every slide separates verified data from model estimates and scenarios. Path to revenue: prototype in Q4 2026, Dresden pilot with 300 km in Q3 2027, first subscriptions in Q1 2028. Year 1 has 0 sold km. Years 2 and 3 go from 7 to 28 paying customers and €224k to €835k Base ARR. Our €75/km price is about 25% below vialytics (~€100/km). Setup A costs €26.53/km; the Setup B stress case costs €34.27/km and drops margin to 54%. Year 10 Base means 660 authorities on under 4% of EU municipal roads, with a range from €6.3m (Conservative) to €29.7m (Upside). We also audited our own model and found six contradictions.
+        </aside>
+      </section>
+
+      <!-- 2. Time to Market -->
+      <section class="slide office num-slide" data-title="Time to market" aria-label="Time to market">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Time to market</p>
+            <h2>Prototype to first paying city in 15 months.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-model">Estimate</span><span class="tag tag-pilot">300 pilot km</span></div>
+        </header>
+
+        <div class="ttm-track">
+          <article class="ttm-phase">
+            <div class="ttm-time"><span>Q4 26 – Q1 27</span><span>Months 1–4</span></div>
+            <h3>Prototype</h3>
+            <p>1 box, 3 cameras, €650</p>
+            <div class="ttm-gate">→ Working car kit</div>
+          </article>
+          <article class="ttm-phase">
+            <div class="ttm-time"><span>Q2 2027</span><span>Months 5–6</span></div>
+            <h3>District demo</h3>
+            <p>We drive one Dresden district</p>
+            <div class="ttm-gate">→ City + fleet partner LOI</div>
+          </article>
+          <article class="ttm-phase active">
+            <div class="ttm-time"><span>Q3 – Q4 2027</span><span>Months 7–12</span></div>
+            <h3>Truck pilot</h3>
+            <p>6 trucks, 300 pilot km, 0 sold</p>
+            <div class="ttm-gate">→ Accuracy + ROI proof</div>
+          </article>
+          <article class="ttm-phase active">
+            <div class="ttm-time"><span>Q1 – Q2 2028</span><span>Months 13–18</span></div>
+            <h3>First paying customer</h3>
+            <p>Dresden or a faster nearby town</p>
+            <div class="ttm-gate">→ 7 customers in 2028</div>
+          </article>
+        </div>
+
+        <div class="ttm-bottom">
+          <div class="ttm-bar-card">
+            <svg class="ttm-gantt" viewBox="0 0 780 154" role="img" aria-label="Gantt chart from Q4 2026 prototype through Q3 2027 3-month truck pilot to Q1 2028 first paying customer.">
+              <defs>
+                <pattern id="pilotHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="#f67324" fill-opacity="0.22" />
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#c9600e" stroke-width="2" />
+                </pattern>
+              </defs>
+              <!-- Quarter grid -->
+              {[
+                { label: "Q4 26", x: 150 },
+                { label: "Q1 27", x: 255 },
+                { label: "Q2 27", x: 360 },
+                { label: "Q3 27", x: 465 },
+                { label: "Q4 27", x: 570 },
+                { label: "Q1 28", x: 675 },
+              ].map((q) => (
+                <g>
+                  <line x1={q.x} y1="22" x2={q.x} y2="146" stroke="#c9cbc4" stroke-width="1" />
+                  <text x={q.x + 52} y="15" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="13" fill="#565b5e">{q.label}</text>
+                </g>
+              ))}
+              <!-- Row labels & bars -->
+              <text x="0" y="44" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#202426">1. Prototype &amp; blur</text>
+              <rect x="152" y="29" width="206" height="22" rx="2" fill="#202426" />
+              <text x="255" y="44" text-anchor="middle" font-family="D-DIN, sans-serif" font-size="12" fill="#f2f2ec">Box + Dresden model</text>
+
+              <text x="0" y="75" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#202426">2. District demo</text>
+              <rect x="360" y="60" width="102" height="22" rx="2" fill="#4b5d66" />
+              <text x="411" y="75" text-anchor="middle" font-family="D-DIN, sans-serif" font-size="12" fill="#f2f2ec">Self-driven</text>
+
+              <text x="0" y="106" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#c9600e">3. Truck pilot</text>
+              <rect x="465" y="91" width="208" height="22" rx="2" fill="url(#pilotHatch)" stroke="#c9600e" stroke-width="1.5" />
+              <rect x="485" y="91" width="105" height="22" rx="2" fill="#f67324" />
+              <text x="537" y="106" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="12" fill="#202426">3 mo active</text>
+              <text x="631" y="106" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="12" fill="#202426" paint-order="stroke" stroke="#f8f8f4" stroke-width="4">Eval</text>
+
+              <text x="0" y="137" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#202426">4. Paid rollout</text>
+              <rect x="645" y="122" width="132" height="22" rx="2" fill="#202426" />
+              <circle cx="675" cy="133" r="6" fill="#f67324" stroke="#f8f8f4" stroke-width="2" />
+              <text x="724" y="137" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="12" fill="#f2f2ec">1st contract</text>
+            </svg>
+          </div>
+
+          <div class="ttm-bar-card">
+            <h3>Pilot gates</h3>
+            <ol class="ttm-gates-list">
+              <li><b>1</b>Detection accuracy</li>
+              <li><b>2</b>Weekly route coverage</li>
+              <li><b>3</b>Inspection hours saved</li>
+              <li><b>4</b>Fallback town ready</li>
+            </ol>
+          </div>
+        </div>
+
+        <footer class="foot-note">
+          <span>Pilot: 3 months of capture inside a 6-month window.</span>
+          <span>2 / 12</span>
+        </footer>
+        <aside class="notes">
+          We don't sell to Dresden on day one. Phase 0 builds the Setup A box (Pi 5, AI HAT+, three low cameras, €650 in parts) with on-device face and plate blur, funded by dresden|exists. Phase 1: we drive one district ourselves for two weeks and hand the Straßen- und Tiefbauamt a live map of its own potholes (EXIST prep, mFUND). Phase 2: six garbage trucks, funded by EXIST €125k and a pilot grant. Phase 3: first €/km subscription, and we close the €750k seed. Gates: accuracy against manual inspection of the same streets, weekly coverage from GPS traces, and inspection hours before and during the pilot. If Dresden's procurement stalls, a 20–100 km town like Pirna, Freital or Radebeul can decide with the mayor and one engineer. The pitch says 3 months and the model says 6: three months of capture sit inside a six-month mount, audit and contract window.
+        </aside>
+      </section>
+
+      <!-- 3. Years 1-3: Customers, Sold km, Revenue (Pilot km separate) -->
+      <section class="slide street num-slide" data-title="Years 1–3 traction" aria-label="Years 1–3 traction">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Years 1–3</p>
+            <h2>Pilot km never count as sold km.</h2>
+          </div>
+          <div class="lens-btns" role="group" aria-label="Select Years 1–3 lens">
+            <button type="button" data-y13-btn="base" aria-pressed="true">Base (ARR)</button>
+            <button type="button" data-y13-btn="muni" aria-pressed="false">Measured towns</button>
+            <button type="button" data-y13-btn="recognised" aria-pressed="false">Recognised</button>
+          </div>
+        </header>
+
+        {lensList.map((lens, idx) => {
+          const maxKm = Math.max(...lens.years.map((y) => y.soldKm), 10_100);
+          return (
+            <div class="y13-grid" data-y13-panel={lens.id} hidden={idx !== 0}>
+              <div class="y13-table-wrap">
+                <table class="num-table">
+                  <thead>
+                    <tr>
+                      <th><span class="tag tag-scenario">{lens.tag}</span></th>
+                      {lens.years.map((y) => <th>{y.year}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                  <tr class="pilot-row">
+                    <th>Pilot km</th>
+                    {lens.years.map((y) => <td>{y.pilotKm > 0 ? formatKm(y.pilotKm) : "–"}</td>)}
+                  </tr>
+                  <tr>
+                    <th>Paying customers</th>
+                    {lens.years.map((y) => <td>{y.customers}</td>)}
+                  </tr>
+                  <tr>
+                    <th>Sold km</th>
+                    {lens.years.map((y) => <td>{formatKm(y.soldKm)}</td>)}
+                  </tr>
+                  <tr class="total-row">
+                    <th>Revenue</th>
+                    {lens.years.map((y) => <td>{`${formatEurCompact(y.totalRevenue)}${y.pilotRevenue ? "*" : ""}`}</td>)}
+                  </tr>
+                  </tbody>
+                </table>
+                <p class="lens-caption">{lens.note}</p>
+              </div>
+
+              <div class="y13-chart-card">
+                <svg viewBox="0 0 500 285" role="img" aria-label={`Kilometres and revenue for Years 1 to 3 under ${lens.label}`}>
+                    <defs>
+                      <pattern id={`pHatch-${lens.id}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <rect width="8" height="8" fill="#f67324" fill-opacity="0.3" />
+                        <line x1="0" y1="0" x2="0" y2="8" stroke="#f67324" stroke-width="2.5" />
+                      </pattern>
+                    </defs>
+                    <line x1="20" y1="226" x2="480" y2="226" stroke="#b9bcb8" stroke-width="2" />
+                    {lens.years.map((y, yi) => {
+                      const cx = 92 + yi * 156;
+                      const bw = 78;
+                      const isPilot = y.pilotKm > 0;
+                      const kmVal = isPilot ? y.pilotKm : y.soldKm;
+                      const barH = isPilot ? 16 : Math.max(4, (y.soldKm / maxKm) * 168);
+                      return (
+                        <g>
+                          <rect
+                            x={cx - bw / 2}
+                            y={226 - barH}
+                            width={bw}
+                            height={barH}
+                            rx="2"
+                            fill={isPilot ? `url(#pHatch-${lens.id})` : "#f67324"}
+                            stroke={isPilot ? "#f67324" : "none"}
+                            stroke-width={isPilot ? "2" : "0"}
+                          />
+                          <text x={cx} y={226 - barH - 12} text-anchor="middle" font-family="D-DIN Condensed, sans-serif" font-weight="700" font-size="25" fill={isPilot ? "#ffd06b" : "#f2f2ec"}>
+                            {isPilot ? `${formatKm(kmVal)} pilot` : `${formatKm(kmVal)} km`}
+                          </text>
+                          <text x={cx} y="250" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="16" fill="#f2f2ec">
+                            {y.year}
+                          </text>
+                          <text x={cx} y="271" text-anchor="middle" font-family="D-DIN, sans-serif" font-size="15" fill="#b9bcb8">
+                            {formatEurCompact(y.totalRevenue)} · {y.customers} cust.
+                          </text>
+                        </g>
+                      );
+                    })}
+                    <!-- Legend -->
+                    <rect x="24" y="10" width="14" height="14" fill={`url(#pHatch-${lens.id})`} stroke="#f67324" stroke-width="1.5" />
+                    <text x="45" y="22" font-family="D-DIN, sans-serif" font-size="14" fill="#ffd06b">Pilot km (separate)</text>
+                    <rect x="195" y="10" width="14" height="14" fill="#f67324" />
+                    <text x="216" y="22" font-family="D-DIN, sans-serif" font-size="14" fill="#f2f2ec">Sold commercial km</text>
+                  </svg>
+                <div class="mini-callouts">
+                  <div class="mini-callout">
+                    <b>€835k → €559k</b>
+                    Year 3, billed mid-year
+                  </div>
+                  <div class="mini-callout">
+                    <b>10,100 → 6,800 km</b>
+                    Year 3, measured town sizes
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+
+        <footer class="foot-note">
+          <span>*Funded pilot. Grant-only: €0.</span>
+          <span>3 / 12</span>
+        </footer>
+        <aside class="notes">
+          Use the buttons if someone asks about timing or smaller towns. In every view, 2027 has 300 pilot km and 0 sold km. Base matches our financial model: 7 customers in 2028 (1 large city, 5 mid-sized towns, 1 Landkreis) and 28 in 2029 (3 large, 20 mid-sized, 5 Kreise), at €75/km. Base revenue in 2028 is €206k subscriptions plus €17.5k setup; in 2029 it is €757.5k subscriptions, €52.5k setup and €25k data. That needs 55 and then 202 trucks at 50 km each. Measured towns keeps the same customers but uses road lengths from the 6,194-town dataset (800 km large city, 150 km mid-sized town, 280 km Landkreis): 1,830 and 6,800 sold km, about a third less. Recognised bills new customers for six months in their sign-up year: €121k and €559k. The €40k in 2027 assumes a funded Smart City or innovation pilot. With EXIST and mFUND grants only, it is €0.
+        </aside>
+      </section>
+
+      <!-- 4. Years 1-3+4 Costs, Margin & Cash Runway -->
+      <section class="slide office num-slide" data-title="Costs & cash runway" aria-label="Costs and cash runway">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Costs and cash</p>
+            <h2>€750k seed is enough, if Setup A holds.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-model">Base model</span><span class="tag tag-scenario">B = stress case</span></div>
+        </header>
+
+        <div class="runway-grid">
+          <div class="card-paper">
+            <table class="num-table">
+              <thead>
+                <tr>
+                  <th>Setup A</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <th>{r.year}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Revenue</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td>{formatEurCompact(r.rev)}</td>)}
+                </tr>
+                <tr class="sub-row">
+                  <th>Variable costs</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td>{formatEurCompact(r.varA)}</td>)}
+                </tr>
+                <tr class="sub-row">
+                  <th>Fixed costs</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td>{formatEurCompact(r.fixed)}</td>)}
+                </tr>
+                <tr>
+                  <th>EBITDA</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td class={r.ebitdaA < 0 ? "neg" : "pos"}>{formatEurCompact(r.ebitdaA)}</td>)}
+                </tr>
+                <tr class="sub-row">
+                  <th>Funding</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td>{r.fundingLabel}</td>)}
+                </tr>
+                <tr class="total-row">
+                  <th>Year-end cash</th>
+                  {RUNWAY_Y1_TO_Y4.map((r) => <td>{formatEurCompact(r.cashA)}</td>)}
+                </tr>
+              </tbody>
+            </table>
+            <div class="warn-strip"><strong>Year 1:</strong> 3 founders funded, 4 unpaid.</div>
+          </div>
+
+          <div class="card-paper">
+            <h3>Year-end cash</h3>
+            <svg viewBox={`0 0 ${rwW} 295`} role="img" aria-label="Cash balance from 2027 to 2030 comparing Setup A staying positive against Setup B dropping to minus €34k in 2030.">
+                <!-- Zero line -->
+                <line x1={rwLeft} y1={rwZeroY} x2={rwRight} y2={rwZeroY} stroke="#202426" stroke-width="1.5" stroke-dasharray="6 5" />
+                <text x={rwLeft - 10} y={rwZeroY + 5} text-anchor="end" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#202426">€0</text>
+                {[300_000, 150_000, -50_000].map((v) => (
+                  <g>
+                    <line x1={rwLeft} y1={rwY(v)} x2={rwRight} y2={rwY(v)} stroke="#dbddd6" stroke-width="1" />
+                    <text x={rwLeft - 10} y={rwY(v) + 5} text-anchor="end" font-family="D-DIN, sans-serif" font-size="13" fill="#565b5e">{formatEurCompact(v)}</text>
+                  </g>
+                ))}
+                <!-- Setup B dashed line -->
+                <path d={rwPathB} fill="none" stroke="#b4312d" stroke-width="3.5" stroke-dasharray="8 6" />
+                <!-- Setup A solid line -->
+                <path d={rwPathA} fill="none" stroke="#f67324" stroke-width="4.5" />
+                {RUNWAY_Y1_TO_Y4.map((r, i) => (
+                  <g>
+                    <circle cx={rwX(i)} cy={rwY(r.cashA)} r="6.5" fill="#f67324" stroke="#202426" stroke-width="2" />
+                    <text x={rwX(i)} y={rwY(r.cashA) - (i === 0 ? 18 : 13)} text-anchor="middle" font-family="D-DIN Condensed, sans-serif" font-weight="700" font-size="21" fill="#202426">
+                      {formatEurCompact(r.cashA)}
+                    </text>
+                    <circle cx={rwX(i)} cy={rwY(r.cashB)} r="5" fill="#b4312d" />
+                    {i >= 2 && (
+                      <text x={rwX(i)} y={rwY(r.cashB) + 21} text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#b4312d">
+                        {formatEurCompact(r.cashB)}
+                      </text>
+                    )}
+                    <text x={rwX(i)} y="276" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="15" fill="#565b5e">{r.year}</text>
+                  </g>
+                ))}
+              </svg>
+            <div class="setup-pair">
+              <div class="setup-a"><span>Setup A · 1 box</span><b>€26.53/km</b>65% GM · €750k seed</div>
+              <div class="setup-b"><span>Setup B · 3 boxes</span><b>€34.27/km</b>54% GM · ~€1.0m seed</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="foot-note">
+          <span>Grant-only Year 1 or mid-year billing: €150–250k more seed, or earlier.</span>
+          <span>4 / 12</span>
+        </footer>
+        <aside class="notes">
+          Fixed team cost drives the early burn: 7 people in Years 1–3, 12 in Year 4. Two things decide our cash: whether the Setup A hardware lasts, and closing the €750k seed right after the pilot. Setup A is one box with three cabled cameras, €950 per truck installed. Setup B is three separate boxes, €1,750 per truck installed, and costs about €8/km more. On Setup A the cumulative loss is about €695k and we break even in 2030. On Setup B year-end cash runs €20k, €299k, €78k and then −€34k in 2030, so we would need about €1.0m. EXIST covers at most 3 founders (€2,500 a month each, €90k, plus €35k for material and coaching). The other 4 are unpaid in 2027; all 7 move to €70k a year fully loaded in 2028. If the pilot pays €0 instead of €40k, we need another €40k grant or an earlier seed draw. Sources: cost revenue model and tentative cost model.
+        </aside>
+      </section>
+
+      <!-- 5. 20 km vs 100 km Examples -->
+      <section class="slide street num-slide" data-title="20 km vs 100 km examples" aria-label="20 km and 100 km municipality examples">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Two example towns, per year</p>
+            <h2>20 km needs a shared fleet. 100 km works direct.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-verified">Real towns</span><span class="tag tag-model">Setup A costs</span></div>
+        </header>
+
+        <div class="examples-grid">
+          {KM_EXAMPLES.map((ex) => (
+            <article class={`ex-card ${ex.km === 100 ? "sweet" : ""}`}>
+              <div class="ex-head">
+                <h3>{ex.km} km</h3>
+                <span class="ex-pop">{ex.example}</span>
+              </div>
+
+              <div class="tier-strip" aria-label={`${ex.km} km annual subscription by tier`}>
+                <div class="tier-box">
+                  <span>Essentials €50/km</span>
+                  <b>{formatEurExact(ex.essentials)}</b>
+                </div>
+                <div class="tier-box pro">
+                  <span>Pro €75/km</span>
+                  <b>{formatEurExact(ex.pro)}</b>
+                </div>
+                <div class="tier-box">
+                  <span>Enterprise €100/km</span>
+                  <b>{formatEurExact(ex.enterprise)}</b>
+                </div>
+              </div>
+
+              <dl class="ex-metrics">
+                <div>
+                  <dt>Onboarding, once</dt>
+                  <dd>{formatEurExact(ex.setup)} · {ex.setupRatio}</dd>
+                </div>
+                <div>
+                  <dt>First year, Pro + onboarding</dt>
+                  <dd>{formatEurExact(ex.firstYearPro)}</dd>
+                </div>
+              </dl>
+
+              <div class="fleet-pair">
+                <div class={ex.km === 20 ? "low" : ""}>
+                  <span>Direct · {ex.dedicatedTrucks} {ex.dedicatedTrucks === 1 ? "truck" : "trucks"}</span>
+                  <b>{ex.dedicatedGm} GM</b>
+                  {formatEurExact(ex.dedicatedCost)} cost/yr
+                </div>
+                <div>
+                  <span>Shared fleet</span>
+                  <b>{ex.sharedGm} GM</b>
+                  {formatEurExact(ex.sharedCost)} cost/yr
+                </div>
+              </div>
+
+              <p class="ex-verdict">{ex.verdict}</p>
+            </article>
+          ))}
+        </div>
+
+        <footer class="foot-note">
+          <span>Setup B, shared fleet: 54% GM for both.</span>
+          <span>5 / 12</span>
+        </footer>
+        <aside class="notes">
+          Prices are €50, €75 and €100 per km per year. At 20 km (about 1,500–3,000 residents, like Dommitzsch or Olbersdorf), the €2,500 setup fee is 1.67 times a year of Pro, and one dedicated truck runs at 40% capacity, so cost rises to €46.83/km and margin falls to 38%. Bundling three towns on one regional route brings back €26.53/km and 65%, and splits onboarding. We sell these through an Amt, a Verbandsgemeinde or a regional waste operator. 69% of German towns in our dataset are under 20 km. At 100 km (about 15,000–25,000 residents, like Reichenbach or Meißen), two trucks are fully used, setup is a third of a year of Pro, and Pro leaves €4,847 gross profit a year. Only 4% of towns are above 100 km. Setup B on a shared fleet costs €685 and €3,427 a year. Truck math on Setup A: €317 depreciation, €300 fleet fee and €60 SIM is €677 per truck, plus €13/km for cloud and support.
+        </aside>
+      </section>
+
+      <!-- 6. Municipality Data Audit -->
+      <section class="slide office num-slide" data-title="Municipality data audit" aria-label="Municipality data audit">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">6,194 German towns, measured</p>
+            <h2>96% of towns have under 100 km of local roads.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-verified">OSM + BKG</span></div>
+        </header>
+
+        <div class="muni-grid">
+          <div class="card-paper">
+            <h3>Share of towns by local road length</h3>
+            <div class="muni-bars">
+              {[
+                { label: "Under 10 km", pct: 50.3, accent: false },
+                { label: "Under 20 km", pct: 69.1, accent: true },
+                { label: "Under 50 km", pct: 87.6, accent: false },
+                { label: "Under 100 km", pct: 95.9, accent: true },
+                { label: "Under 250 km", pct: 99.2, accent: false },
+              ].map((b) => (
+                <div class="muni-bar-row">
+                  <div class="muni-bar-top">
+                    <span>{b.label}</span>
+                    <strong>{b.pct}%</strong>
+                  </div>
+                  <div class="muni-track">
+                    <i class={b.accent ? "accent" : ""} style={`width:${b.pct}%`}></i>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="card-paper">
+            <h3>Our model vs measured median km</h3>
+            <table class="num-table">
+              <thead>
+                <tr>
+                  <th>Residents</th>
+                  <th>Model</th>
+                  <th>Local</th>
+                  <th>All roads</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>20k–50k</th>
+                  <td>250</td>
+                  <td class="neg">138</td>
+                  <td>202</td>
+                </tr>
+                <tr>
+                  <th>50k–100k</th>
+                  <td>250</td>
+                  <td class="pos">237</td>
+                  <td>324</td>
+                </tr>
+                <tr>
+                  <th>20k–100k</th>
+                  <td>250</td>
+                  <td class="neg">150</td>
+                  <td>218</td>
+                </tr>
+                <tr>
+                  <th>Over 100k</th>
+                  <td>1,200</td>
+                  <td class="neg">461</td>
+                  <td>640</td>
+                </tr>
+                <tr class="total-row">
+                  <th>Saxony, total</th>
+                  <td>36,678*</td>
+                  <td>21,068</td>
+                  <td>35,456</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="foot-note">
+          <span>*Official figure, all road classes. OSM Dec 2026, BKG Dec 2025.</span>
+          <span>6 / 12</span>
+        </footer>
+        <aside class="notes">
+          This is our biggest finding. Counts behind the bars: 3,117 towns are under 10 km, 4,282 under 20, 5,424 under 50, 5,939 under 100 and 6,145 under 250. Our 250 km mid-sized town fits 50k–100k cities like Göppingen or Zwickau, but 20k–50k towns like Pirna (129 km) or Freital (132 km) are closer to 140 km. Sample sizes: 139 towns at 20k–50k, 33 at 50k–100k, 172 combined, 18 cities above 100k. The last column adds classified through-roads. For Dresden, Leipzig and Chemnitz we measured 1,066, 1,032 and 615 km local, or 1,569, 1,594 and 933 km for all roads; our model uses 1,440 km for Dresden. Saxony's 418 towns have 21,068 km of local roads, worth €1.58m a year at €75/km, against €2.75m for all classes. Area matters too: Horbach and Flieth-Stegelitz both have about 500 residents, but 4.3 and 19.2 km. So we always ask for the Straßenbestandsverzeichnis before quoting. The data covers 7 full states and 3 regions.
+        </aside>
+      </section>
+
+      <!-- 7. Contradictions Audit Ledger -->
+      <section class="slide office num-slide" data-title="Audit & contradictions" aria-label="Transparent audit of contradictions">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Model audit</p>
+            <h2>Six contradictions in our own docs, resolved.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-verified">All docs checked</span></div>
+        </header>
+
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>We found</th>
+              <th>We now show</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="audit-topic">1. Pilot</td>
+              <td class="audit-conflict">Free for 3 or 6 months, or €40k paid</td>
+              <td class="audit-fix"><b>300 pilot km separate.</b> €0 and €40k shown</td>
+            </tr>
+            <tr>
+              <td class="audit-topic">2. Town size</td>
+              <td class="audit-conflict">Model 250 / 1,200 km, measured 150 / 461</td>
+              <td class="audit-fix"><b>Base kept.</b> Stress case: −33% km</td>
+            </tr>
+            <tr>
+              <td class="audit-topic">3. Revenue timing</td>
+              <td class="audit-conflict">Full first year billed, churn left out</td>
+              <td class="audit-fix"><b>ARR ≠ recognised.</b> 3–7% churn, Years 6–10</td>
+            </tr>
+            <tr>
+              <td class="audit-topic">4. Saxony network</td>
+              <td class="audit-conflict">36,678 km includes every road class</td>
+              <td class="audit-fix"><b>21,068 km local,</b> 35,456 km all roads</td>
+            </tr>
+            <tr>
+              <td class="audit-topic">5. Seed size</td>
+              <td class="audit-conflict">€750k only works on Setup A</td>
+              <td class="audit-fix"><b>A: €750k.</b> B: ~€1.0m</td>
+            </tr>
+            <tr>
+              <td class="audit-topic">6. City savings</td>
+              <td class="audit-conflict">NABC €150k/yr vs pitch €560k/yr</td>
+              <td class="audit-fix"><b>Breaks even at 1% (€109k).</b> Both clear it</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <footer class="foot-note">
+          <span>Checked: pitch, cost model, NABC, BMC, pricing, town data.</span>
+          <span>7 / 12</span>
+        </footer>
+        <aside class="notes">
+          None of these breaks the business case, but hiding them would cost us trust in Q&A. 1: The pitch and site say a free, grant-funded 3-month pilot, the model text says 6 months free, and the P&L books €40k on top of EXIST. We use 3 months of capture inside a 6-month window. 2: The model assumes 250 km for mid-sized towns and 1,200 km for large cities; the measured local medians are 150 km (20k–100k) and 461 km (100k+). Base keeps the original values, Conservative and the Years 1–3 stress view use smaller towns. 3: The 5% churn in the cost model is missing from the 5-year table, which also bills a full sign-up year. Recognised revenue is €121k instead of €224k in Year 2 and €559k instead of €835k in Year 3. 4: Saxony's 36,678 km is the total network. Local roads are worth €1.58m a year, all classes €2.66m–€2.75m. 5: On Setup B, cash is −€34k in 2030 and break-even moves to 2031. 6: Dresden's savings are €150k a year on the NABC card (1.3%) and €560k in the pitch (5%). The city breaks even at 1%, or €109k a year, so both cases clear it. The BMC has since been aligned to the €/km subscription in v3. Also open: 4 of 7 team members are unpaid in Year 1.
+        </aside>
+      </section>
+
+      <!-- 8. International Scaling Strategy (10-Year Waves) -->
+      <section class="slide street num-slide" data-title="10-year rollout waves" aria-label="10-year international scaling waves">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">10-year rollout</p>
+            <h2>Four waves. One box.</h2>
+          </div>
+          
+        </header>
+
+        <div class="waves-grid">
+          <article class="wave-card w1">
+            <span class="wave-yrs">2027–2030</span>
+            <h3>Germany</h3>
+            <div class="wave-tam">
+              <b>714,000 km</b>
+              <span>€53.6m/yr</span>
+            </div>
+            <p>Break-even in 2030</p>
+            <div class="wave-foot"><span class="tag tag-verified">Verified</span></div>
+          </article>
+          <article class="wave-card w2">
+            <span class="wave-yrs">2031–2032</span>
+            <h3>Austria + Switzerland</h3>
+            <div class="wave-tam">
+              <b>~180,000 km</b>
+              <span>~€13.5m/yr</span>
+            </div>
+            <p>Same language, same frost</p>
+            <div class="wave-foot"><span class="tag tag-model">Model</span></div>
+          </article>
+          <article class="wave-card w3">
+            <span class="wave-yrs">2033–2034</span>
+            <h3>Western + Central EU</h3>
+            <div class="wave-tam">
+              <b>~2.1m km</b>
+              <span>Benelux, FR, Nordics, PL, CZ</span>
+            </div>
+            <p>Multi-country waste fleets</p>
+            <div class="wave-foot"><span class="tag tag-model">Model</span></div>
+          </article>
+          <article class="wave-card w4">
+            <span class="wave-yrs">2035–2036</span>
+            <h3>Pan-EU, UK, NA pilot</h3>
+            <div class="wave-tam">
+              <b>~4.5m km</b>
+              <span>~€338m/yr, EU + UK total</span>
+            </div>
+            <p>Data: 13% of revenue</p>
+            <div class="wave-foot"><span class="tag tag-scenario">Scenario</span></div>
+          </article>
+        </div>
+
+        <footer class="foot-note">
+          <span>Municipal roads at €75/km. Germany: Difu 2023.</span>
+          <span>8 / 12</span>
+        </footer>
+        <aside class="notes">
+          The cameras, the blur and the damage AI work across borders unchanged. Wave 1: Dresden pilot, then Saxon anchor towns and Landkreise, then Germany. We sell direct from 100 km and through an Amt or shared fleet below 50 km, and break even in 2030 inside Germany alone. Wave 2: Austria and Switzerland share the language, the frost-thaw cycles and similar liability rules, with cross-border waste operators and first state or cantonal road contracts. Wave 3: GDPR compliance is already proven in Germany by then. We scale through fleets that work in several countries, for example Veolia, Suez, Remondis or PreZero, and local partners handle tenders. Wave 4: UK, Italian and Spanish metros and a first North American pilot. Data licensing reaches €1.98m a year in Base without extra hardware, and volume purchasing brings cost to €22/km. Only Germany's 714,000 km is verified. The other figures are our benchmarks; the 4.5m km covers EU and UK together and leaves out North America and data licensing.
+        </aside>
+      </section>
+
+      <!-- 9. 10-Year Traceable Assumptions -->
+      <section class="slide office num-slide" data-title="10-year assumptions" aria-label="10-year scaling assumptions and drivers">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">10-year assumptions</p>
+            <h2>Every number traces back to six levers.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-scenario">3 scenarios</span></div>
+        </header>
+
+        <table class="drivers-table">
+          <thead>
+            <tr>
+              <th>Year 10 (2036)</th>
+              {scenarioList.map((sc) => <th class={sc.id === "base" ? "col-base" : ""}>{sc.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Paying authorities</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{formatKm(sc.rows[9].customers)}</td>)}
+            </tr>
+            <tr>
+              <th>Km per customer</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{sc.rows[9].avgKmPerCustomer}</td>)}
+            </tr>
+            <tr>
+              <th>Price per km</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{sc.y10Price}</td>)}
+            </tr>
+            <tr>
+              <th>Churn per year</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{`${sc.churnPct}%`}</td>)}
+            </tr>
+            <tr>
+              <th>Variable cost per km</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{sc.y10Hardware}</td>)}
+            </tr>
+            <tr>
+              <th>Data licensing</th>
+              {scenarioList.map((sc) => <td class={sc.id === "base" ? "col-base" : ""}>{formatEurCompact(sc.rows[9].dataRevenue)}</td>)}
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="formula-bar">
+          <code>Revenue = sold km × €/km + new customers × €2,500 + data licensing</code>
+        </div>
+
+        <footer class="foot-note">
+          <span>Base is anchored to our Years 1–5 model.</span>
+          <span>9 / 12</span>
+        </footer>
+        <aside class="notes">
+          No "1% of a trillion" shortcut: each scenario is computed year by year with this formula. New customers are net adds plus the customers replaced after churn. Authorities: Conservative stays in the EU core with slow buying, Base adds the UK and a North American pilot, Upside assumes multi-country fleet rollouts. Km per customer: Conservative uses our 6,194-town audit; Base falls on purpose from 379 km in Year 5 to 265 km as smaller towns join; Upside has more metros and bundles. Price: €75 Pro list, less volume and state discounts (up to 40%), and more Enterprise plus indexation in Upside. Churn: 5% follows vialytics' roughly 95% renewal rate. Hardware: Setup B falls from €34 to €31/km at 45 km per truck; Setup A from €26.53 to €22/km at 50 km, or €20/km at 60 km in Upside. Year 10 gross margins are 60%, 75% and 79%. Data licensing to insurers, construction and map makers is 7%, 13% and 14% of revenue, and it lifts Base margin from 70% on subscriptions alone.
+        </aside>
+      </section>
+
+      <!-- 10. 10-Year Growth Trajectory (3 Scenarios) -->
+      <section class="slide street num-slide" data-title="10-year scenarios" aria-label="10-year international revenue scenarios">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">10-year scenarios</p>
+            <h2>Base: €15.3m on under 4% of EU roads.</h2>
+          </div>
+          <div class="lens-btns" role="group" aria-label="Highlight 10-year scenario">
+            <button type="button" data-sc-btn="all" aria-pressed="true">All 3</button>
+            <button type="button" data-sc-btn="conservative" aria-pressed="false">Conservative</button>
+            <button type="button" data-sc-btn="base" aria-pressed="false">Base</button>
+            <button type="button" data-sc-btn="upside" aria-pressed="false">Upside</button>
+          </div>
+        </header>
+
+        <div class="chart-10y-box">
+          <svg viewBox={`0 0 ${cW} 348`} role="img" aria-label="Ten-year annual revenue from 2027 to 2036 across Conservative (€6.3m), Base (€15.3m), and Upside (€29.7m) scenarios.">
+            <!-- Expansion wave shading -->
+            <rect x={cX(0)} y={cTop} width={cX(3) - cX(0)} height={cBottom - cTop} fill="#ffffff" fill-opacity="0.025" />
+            <rect x={cX(4)} y={cTop} width={cX(5) - cX(4)} height={cBottom - cTop} fill="#f67324" fill-opacity="0.05" />
+            <rect x={cX(6)} y={cTop} width={cX(7) - cX(6)} height={cBottom - cTop} fill="#ffffff" fill-opacity="0.035" />
+            <rect x={cX(8)} y={cTop} width={cX(9) - cX(8)} height={cBottom - cTop} fill="#f67324" fill-opacity="0.05" />
+
+            <!-- Wave labels at top -->
+            <text x={(cX(0) + cX(3)) / 2} y="22" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="13.5" fill="#b9bcb8">WAVE 1 · GERMANY</text>
+            <text x={(cX(4) + cX(5)) / 2} y="22" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="13.5" fill="#ffb07a">WAVE 2 · DACH</text>
+            <text x={(cX(6) + cX(7)) / 2} y="22" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="13.5" fill="#d6e4ea">WAVE 3 · EU CORE</text>
+            <text x={(cX(8) + cX(9)) / 2} y="22" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="13.5" fill="#ffb07a">WAVE 4 · PAN-EU/UK/NA</text>
+
+            <!-- Horizontal grid -->
+            {yGridTicks.map((tick) => (
+              <g>
+                <line x1={cLeft} y1={cY(tick)} x2={cRight} y2={cY(tick)} stroke={tick === 0 ? "#b9bcb8" : "#5a5e60"} stroke-width={tick === 0 ? "2" : "1"} />
+                <text x={cLeft - 14} y={cY(tick) + 5} text-anchor="end" font-family="D-DIN, sans-serif" font-size="14" fill="#b9bcb8">
+                  {tick === 0 ? "€0" : `€${tick / 1_000_000}m`}
+                </text>
+              </g>
+            ))}
+
+            <!-- Break-even vertical marker (2030 = index 3) -->
+            <line x1={cX(3)} y1={cTop} x2={cX(3)} y2={cBottom} stroke="#f67324" stroke-width="1.5" stroke-dasharray="6 5" />
+            <text x={cX(3) + 8} y={cTop + 20} font-family="D-DIN, sans-serif" font-weight="700" font-size="14" fill="#ffb07a">Base break-even (2030)</text>
+
+            <!-- Scenario uncertainty band -->
+            <polygon points={fanPolygon} fill="#f67324" fill-opacity="0.11" />
+
+            <!-- Upside line -->
+            <g data-sc-series="upside">
+              <polyline points={poly(upRows)} fill="none" stroke="#e8d75a" stroke-width="3.5" stroke-dasharray="9 5" />
+              {upRows.map((r, i) => (
+                <circle cx={cX(i)} cy={cY(r.totalRevenue)} r={i === 9 ? "6.5" : "4"} fill="#e8d75a" />
+              ))}
+              <text x={cRight + 14} y={cY(upY10.totalRevenue) + 6} font-family="D-DIN Condensed, sans-serif" font-weight="700" font-size="25" fill="#e8d75a">
+                {formatEurCompact(upY10.totalRevenue)}
+              </text>
+            </g>
+
+            <!-- Base line -->
+            <g data-sc-series="base">
+              <polyline points={poly(baseRows)} fill="none" stroke="#f67324" stroke-width="5" />
+              {baseRows.map((r, i) => (
+                <g>
+                  <circle cx={cX(i)} cy={cY(r.totalRevenue)} r={i === 9 ? "7.5" : "5"} fill="#f67324" stroke="#202426" stroke-width="2" />
+                  {(i === 2 || i === 6 || i === 8) && (
+                    <text
+                      x={cX(i)}
+                      y={i === 2 ? cY(r.totalRevenue) - 26 : cY(r.totalRevenue) - 16}
+                      text-anchor="middle"
+                      font-family="D-DIN, sans-serif"
+                      font-weight="700"
+                      font-size="14"
+                      fill="#f2f2ec"
+                      paint-order="stroke"
+                      stroke="#46494b"
+                      stroke-width="4"
+                    >
+                      {formatEurCompact(r.totalRevenue)}
+                    </text>
+                  )}
+                </g>
+              ))}
+              <text x={cRight + 14} y={cY(baseY10.totalRevenue) + 7} font-family="D-DIN Condensed, sans-serif" font-weight="700" font-size="28" fill="#f67324">
+                {formatEurCompact(baseY10.totalRevenue)}
+              </text>
+            </g>
+
+            <!-- Conservative line -->
+            <g data-sc-series="conservative">
+              <polyline points={poly(consRows)} fill="none" stroke="#b9bcb8" stroke-width="3.5" stroke-dasharray="5 5" />
+              {consRows.map((r, i) => (
+                <circle cx={cX(i)} cy={cY(r.totalRevenue)} r={i === 9 ? "6.5" : "4"} fill="#b9bcb8" />
+              ))}
+              <text x={cRight + 14} y={cY(consY10.totalRevenue) + 6} font-family="D-DIN Condensed, sans-serif" font-weight="700" font-size="25" fill="#d3d5d2">
+                {formatEurCompact(consY10.totalRevenue)}
+              </text>
+            </g>
+
+            <!-- X-axis years -->
+            {baseRows.map((r, i) => (
+              <g>
+                <text x={cX(i)} y="316" text-anchor="middle" font-family="D-DIN, sans-serif" font-weight="700" font-size="15.5" fill="#f2f2ec">{r.year}</text>
+                <text x={cX(i)} y="336" text-anchor="middle" font-family="D-DIN, sans-serif" font-size="13.5" fill="#b9bcb8">Y{r.yearIndex}</text>
+              </g>
+            ))}
+          </svg>
+        </div>
+
+        <div class="scenario-strip">
+          {scenarioList.map((sc) => (
+            <div class={`sc-card sc-${sc.id}`} data-sc-card={sc.id}>
+              <div class="sc-card-top"><span>{sc.label}</span><span>{sc.rows[9].euSharePct.toFixed(1)}% of EU roads</span></div>
+              <div class="sc-card-val">{formatEurCompact(sc.rows[9].totalRevenue)}</div>
+              <p class="sc-card-meta">{formatKm(sc.rows[9].customers)} authorities · {formatKm(sc.rows[9].soldKm)} km</p>
+            </div>
+          ))}
+        </div>
+
+        <footer class="foot-note">
+          <span>Scenarios, not forecasts. Pilot km excluded.</span>
+          <span>10 / 12</span>
+        </footer>
+        <aside class="notes">
+          Use the buttons to focus on one scenario. Even Upside covers less than 7% of Europe's roughly 4.5 million km of municipal roads by Year 10, and Base stays under 4%. For context, vialytics already serves over 600 municipalities in DACH alone, so 660 authorities across Europe is ambitious but grounded. Year 10 gross margins are 60%, 75% and 79%. The 300 pilot km of Year 1 are not in sold km in any scenario.
+        </aside>
+      </section>
+
+      <!-- 11. Full 10-Year Base Table -->
+      <section class="slide office num-slide" data-title="10-year Base ledger" aria-label="Full 10-year Base scenario table">
+        <header class="num-head">
+          <div class="num-head-copy">
+            <p class="eyebrow">Base, year by year</p>
+            <h2>From 300 pilot km to 175,000 sold km.</h2>
+          </div>
+          <div class="tag-row"><span class="tag tag-model">Model: Y1–5</span><span class="tag tag-scenario">Scenario: Y6–10</span></div>
+        </header>
+
+        <table class="ledger-10y num-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>Region</th>
+              <th>Pilot km</th>
+              <th>Customers</th>
+              <th>Sold km</th>
+              <th>Revenue</th>
+              <th>GM</th>
+              <th>EU roads</th>
+            </tr>
+          </thead>
+          <tbody>
+            {baseRows.map((r) => {
+              const rowClass =
+                r.yearIndex === 1
+                  ? "y-pilot"
+                  : r.yearIndex === 4
+                    ? "y-be"
+                    : r.yearIndex === 10
+                      ? "y-ten"
+                      : r.yearIndex >= 6
+                        ? "y-ext"
+                        : "";
+              return (
+                <tr class={rowClass}>
+                  <td><strong>{r.year}</strong></td>
+                  <td>{r.wave}</td>
+                  <td>{r.pilotKm > 0 ? <span class="pill-pilot">{formatKm(r.pilotKm)}</span> : "–"}</td>
+                  <td>{r.customers}</td>
+                  <td><strong>{formatKm(r.soldKm)}</strong></td>
+                  <td><strong>{formatEurCompact(r.totalRevenue)}{r.pilotRevenue > 0 && "*"}</strong></td>
+                  <td>{r.grossMarginPct.toFixed(0)}%</td>
+                  <td>{r.soldKm > 0 ? `${r.euSharePct.toFixed(1)}%` : "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+
+        <footer class="foot-note">
+          <span>*Funded pilot. Grant-only: €0. Green: break-even.</span>
+          <span>11 / 12</span>
+        </footer>
+        <aside class="notes">
+          Keep this up for Q&A. Years 1 to 5 match our cost revenue model. Years 6 to 10 add 5% annual churn and expand from Germany to DACH, the EU core, the UK and a first North American pilot. The pilot runs on 6 trucks; after that, trucks are sold km divided by 50, so 55 in 2028 and 3,500 in 2036. Data licensing grows from €200k in 2031 to €1.98m in 2036. Break-even in 2030 assumes Setup A.
+        </aside>
+      </section>
+
+      <!-- 12. Closing: What the pilot tests next -->
+      <section class="slide close num-close" data-title="What the pilot tests" aria-label="What the pilot tests next">
+        <div>
+          <p class="eyebrow">Next step</p>
+          <h2>Four numbers the Dresden pilot will test.</h2>
+          <ol class="risk-list">
+            <li><div><b>Km per truck</b>Does 50 km hold?</div></li>
+            <li><div><b>Billable km</b>Does our map match the city's?</div></li>
+            <li><div><b>Hardware</b>Does the €650 box survive winter?</div></li>
+            <li><div><b>Conversion</b>Does a pilot become a contract?</div></li>
+          </ol>
+        </div>
+
+        <div class="close-sign">
+          <p class="brand-line">
+            <img src={url("/img/holperfrei-ink.svg")} width="4553" height="1020" alt="Holperfrei" />
+          </p>
+          <p class="sign-off">Give us one district and six trucks.</p>
+          <div class="close-anchors">
+            <div class="close-anchor">
+              <span>2027</span>
+              <b>300 pilot km</b>
+            </div>
+            <div class="close-anchor">
+              <span>2029</span>
+              <b>10,100 km · €835k</b>
+            </div>
+            <div class="close-anchor">
+              <span>2030</span>
+              <b>Break-even</b>
+            </div>
+            <div class="close-anchor">
+              <span>2036, Base</span>
+              <b>175,000 km · €15.3m</b>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Nobody expects Year 10 to be guaranteed today. They expect us to know which four assumptions matter most and how the pilot tests them. 1: Weekly GPS traces show whether 50 km per truck holds on Stadtreinigung Dresden routes. 2: We match driven streets against Dresden's official Straßenbestandsverzeichnis. 3: If the single-box kit survives winter and vibration, the seed stays at €750k instead of €1.0m. 4: We test pilot-to-subscription conversion in Dresden, and direct against bundled sales at 20 and 100 km. Close with the line from the pitch: we find potholes before you do.
+        </aside>
+      </section>
+
+      <nav class="deck-ui" aria-label="Slides">
+        <button type="button" class="nav-btn" data-prev aria-label="Previous slide">←</button>
+        <ol class="progress" data-progress></ol>
+        <span class="count" data-count>1 / 12</span>
+        <button type="button" class="nav-btn" data-next aria-label="Next slide">→</button>
+        <button type="button" class="nav-btn wide" data-notes-toggle aria-pressed="false">Notes</button>
+      </nav>
+      <div class="notes-panel" data-notes-panel hidden></div>
+    </main>
+
+    <script is:inline src={url("/js/numbers.js")}></script>
+  </body>
+</html>
